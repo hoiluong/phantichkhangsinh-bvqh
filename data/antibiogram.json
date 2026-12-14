@@ -1,0 +1,11 @@
+{
+  "hospital_name": "Bệnh viện Phong - Da liễu Trung ương Quy Hòa",
+  "updated_quarter": "Q4/2026",
+  "verified": false,
+  "thresholds": {
+    "enterobacterales_ceftriaxone_s_pct": null,
+    "mrsa_pct": null,
+    "pseudomonas_tzp_s_pct": null
+  },
+  "note": "Nhập tỷ lệ nhạy cảm vi sinh thực tế tại cơ sở của bạn để cảnh báo ngưỡng tự động."
+}

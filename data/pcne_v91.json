@@ -1,0 +1,187 @@
+{
+  "version": "PCNE v9.1",
+  "verified": false,
+  "source_note": "Cần đối chiếu bản dịch chuẩn PCNE Classification V9.1 chính thức của cơ sở/Hội Dược học.",
+  "problems": [
+    {
+      "code": "P1.1",
+      "label": "P1.1 - Không có hiệu quả điều trị (thiếu đáp ứng)"
+    },
+    {
+      "code": "P1.2",
+      "label": "P1.2 - Hiệu quả điều trị chưa tối ưu"
+    },
+    {
+      "code": "P1.3",
+      "label": "P1.3 - Triệu chứng/chỉ định chưa được điều trị"
+    },
+    {
+      "code": "P2.1",
+      "label": "P2.1 - Biến cố bất lợi (có thể hoặc đã xảy ra)"
+    },
+    {
+      "code": "P3.1",
+      "label": "P3.1 - Chi phí điều trị không cần thiết / thuốc không cần thiết"
+    },
+    {
+      "code": "P3.2",
+      "label": "P3.2 - Vấn đề khác chưa phân loại"
+    }
+  ],
+  "causes": [
+    {
+      "code": "C1.1",
+      "label": "C1.1 - Thuốc không phù hợp theo hướng dẫn/công thức"
+    },
+    {
+      "code": "C1.2",
+      "label": "C1.2 - Không có chỉ định dùng thuốc"
+    },
+    {
+      "code": "C1.3",
+      "label": "C1.3 - Phối hợp thuốc không phù hợp / Tương tác thuốc"
+    },
+    {
+      "code": "C1.4",
+      "label": "C1.4 - Trùng lặp hoạt chất hoặc nhóm điều trị/phổ"
+    },
+    {
+      "code": "C1.5",
+      "label": "C1.5 - Thiếu thuốc cần thiết cho chỉ định hiện có (VD: thiếu PPI, thiếu SGLT2i)"
+    },
+    {
+      "code": "C1.6",
+      "label": "C1.6 - Kê quá nhiều thuốc cho cùng một chỉ định"
+    },
+    {
+      "code": "C2.1",
+      "label": "C2.1 - Dạng bào chế / đường dùng không phù hợp"
+    },
+    {
+      "code": "C3.1",
+      "label": "C3.1 - Liều thuốc quá thấp (VD: chưa chỉnh ARC/CRRT/liều nạp)"
+    },
+    {
+      "code": "C3.2",
+      "label": "C3.2 - Liều thuốc quá cao (chưa chỉnh thận/gan/cân nặng)"
+    },
+    {
+      "code": "C3.3",
+      "label": "C3.3 - Khoảng cách đưa liều quá thưa"
+    },
+    {
+      "code": "C3.4",
+      "label": "C3.4 - Khoảng cách đưa liều quá dày"
+    },
+    {
+      "code": "C3.5",
+      "label": "C3.5 - Hướng dẫn thời điểm/tốc độ pha truyền chưa đúng (PK/PD)"
+    },
+    {
+      "code": "C4.1",
+      "label": "C4.1 - Thời gian điều trị quá ngắn"
+    },
+    {
+      "code": "C4.2",
+      "label": "C4.2 - Thời gian điều trị quá dài (VD: kéo dài Triple Therapy quá hạn)"
+    },
+    {
+      "code": "C7.1",
+      "label": "C7.1 - Người bệnh tuân thủ kém / dùng sai cách"
+    },
+    {
+      "code": "C9.1",
+      "label": "C9.1 - Chưa có/chưa đủ theo dõi kết cục (TDM, INR, anti-Xa, điện giải, ĐH)"
+    }
+  ],
+  "interventions": [
+    {
+      "code": "I0.1",
+      "label": "I0.1 - Không can thiệp"
+    },
+    {
+      "code": "I1.1",
+      "label": "I1.1 - Trao đổi thông tin cho bác sĩ kê đơn"
+    },
+    {
+      "code": "I1.3",
+      "label": "I1.3 - Đề xuất can thiệp trực tiếp tới bác sĩ"
+    },
+    {
+      "code": "I2.1",
+      "label": "I2.1 - Tư vấn sử dụng thuốc cho người bệnh"
+    },
+    {
+      "code": "I3.1",
+      "label": "I3.1 - Đổi thuốc"
+    },
+    {
+      "code": "I3.2",
+      "label": "I3.2 - Hiệu chỉnh liều / khoảng cách dùng"
+    },
+    {
+      "code": "I3.3",
+      "label": "I3.3 - Đổi dạng bào chế / đường dùng (IV sang PO)"
+    },
+    {
+      "code": "I3.4",
+      "label": "I3.4 - Tối ưu cách pha / tốc độ truyền (truyền kéo dài/liên tục PK/PD)"
+    },
+    {
+      "code": "I3.5",
+      "label": "I3.5 - Ngừng thuốc / tạm ngừng khi cấp tính / xuống thang"
+    },
+    {
+      "code": "I3.6",
+      "label": "I3.6 - Bắt đầu thêm thuốc cần thiết (VD: PPI bảo vệ dạ dày, nền tảng)"
+    },
+    {
+      "code": "I4.1",
+      "label": "I4.1 - Đề nghị theo dõi xét nghiệm / TDM / ECG"
+    }
+  ],
+  "acceptance": [
+    {
+      "code": "A1.1",
+      "label": "A1.1 - Chấp nhận và thực hiện đầy đủ"
+    },
+    {
+      "code": "A1.2",
+      "label": "A1.2 - Chấp nhận, thực hiện một phần"
+    },
+    {
+      "code": "A1.4",
+      "label": "A1.4 - Chấp nhận, chưa rõ tình trạng thực hiện"
+    },
+    {
+      "code": "A2.1",
+      "label": "A2.1 - Không chấp nhận: không khả thi"
+    },
+    {
+      "code": "A2.2",
+      "label": "A2.2 - Không chấp nhận: không đồng thuận chuyên môn"
+    },
+    {
+      "code": "A3.1",
+      "label": "A3.1 - Đã đề xuất, đang chờ phản hồi"
+    }
+  ],
+  "outcomes": [
+    {
+      "code": "O0.1",
+      "label": "O0.1 - Chưa rõ kết cục"
+    },
+    {
+      "code": "O1.1",
+      "label": "O1.1 - Vấn đề đã được giải quyết hoàn toàn"
+    },
+    {
+      "code": "O2.1",
+      "label": "O2.1 - Vấn đề được giải quyết một phần"
+    },
+    {
+      "code": "O3.1",
+      "label": "O3.1 - Vấn đề chưa được giải quyết"
+    }
+  ]
+}

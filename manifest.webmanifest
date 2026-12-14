@@ -1,0 +1,10 @@
+{
+  "name": "Dược Lâm Sàng CDSS v3 — BV Phong - Da liễu TW Quy Hòa",
+  "short_name": "Dược LS BVQH",
+  "description": "Trợ lý Dược lâm sàng & Phiếu hội chẩn SBAR A4 — Thiết kế: DS. Lương Văn Hội · Phòng Quản lý chất lượng · BV Phong - Da liễu TW Quy Hòa",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f6fa",
+  "theme_color": "#0d213f",
+  "lang": "vi"
+}

@@ -1,0 +1,31 @@
+# Cấu hình Netlify cho hệ thống Dược Lâm Sàng CDSS v3 — BV Phong - Da liễu TW Quy Hòa
+# Đảm bảo mỗi lần cập nhật file JSON hoặc giao diện, trình duyệt nhận bản mới ngay lập tức.
+
+[build]
+  publish = "."
+
+[[headers]]
+  for = "/version.json"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, max-age=0"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, max-age=0"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate, max-age=0"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-store, no-cache, must-revalidate, max-age=0"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

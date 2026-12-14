@@ -1,0 +1,1569 @@
+{
+  "schema_version": "2.0",
+  "verified": false,
+  "source_note": "Khung tri thức v2 (Kháng sinh + CRRT/ARC + Tim mạch/ACS/Chống đông + Đái tháo đường). BẮT BUỘC đối chiếu Dược thư QG VN, QĐ BYT, SmPC, Sanford Guide, ESC và ADA trước khi áp dụng lâm sàng.",
+  "drugs": {
+    "cro": {
+      "inn": "Ceftriaxone",
+      "group": "beta_lactam_ceph3",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "ceph3",
+        "iv_calcium_incompat"
+      ],
+      "standard_dose": "1–2 g IV mỗi 24 giờ (màng não: 2 g mỗi 12 giờ)",
+      "renal_bands": [
+        [
+          0,
+          "1–2 g IV mỗi 24 giờ (không cần chỉnh liều suy thận đơn thuần)"
+        ]
+      ],
+      "hd_dose": "1–2 g IV mỗi 24 giờ (không bị lọc đáng kể qua HD)",
+      "crrt_dose": "1–2 g IV mỗi 12–24 giờ (độ gắn protein cao, ít thải qua CRRT; dùng 2 g q12–24h nếu nhiễm khuẩn nặng/giảm albumin máu nặng)",
+      "arc_dose": "2 g IV mỗi 12–24 giờ (khi ARC kèm giảm albumin máu nặng làm tăng phân suất tự do và thanh thải thận)",
+      "hepatic_note": "Thận trọng khi suy gan nặng kèm suy thận nặng (tối đa 2 g/ngày).",
+      "pregnancy_risk": "ok",
+      "allergy_group": "ceph3_low_cross",
+      "beta_lactam_loading": false,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều 1 g",
+            "how": "Hòa 1 g với 10 mL nước cất pha tiêm, pha vào 100 mL NaCl 0,9% hoặc G5% (~110 mL), truyền 30 phút",
+            "vol": 110,
+            "min": 30
+          },
+          {
+            "lab": "Liều 2 g",
+            "how": "Hòa 2 g với 20 mL nước cất, pha vào 100 mL NaCl 0,9% (~120 mL), truyền 30 phút",
+            "vol": 120,
+            "min": 30
+          }
+        ],
+        "note": "KHÔNG pha hoặc truyền chung dây với dung dịch chứa calci (Ringer lactate, Calci gluconat) do nguy cơ kết tủa."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "tzp": {
+      "inn": "Piperacillin-tazobactam",
+      "group": "beta_lactam_antipseudomonal",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "penicillin",
+        "anaerobe_cover",
+        "antipseudomonal",
+        "nephrotoxic_vanc_pair",
+        "crrt_key",
+        "arc_key"
+      ],
+      "standard_dose": "4,5 g IV: liều đầu truyền 30 phút, duy trì truyền kéo dài 4 giờ mỗi 8 giờ",
+      "renal_bands": [
+        [
+          41,
+          "4,5 g IV mỗi 8 giờ (truyền kéo dài 4 giờ sau liều nạp)"
+        ],
+        [
+          21,
+          "4,5 g IV mỗi 8–12 giờ (đối chiếu nhãn/phác đồ truyền kéo dài)"
+        ],
+        [
+          0,
+          "2,25–4,5 g IV mỗi 12 giờ (đối chiếu tốc độ truyền và mức độ nặng)"
+        ]
+      ],
+      "hd_dose": "2,25 g IV mỗi 8–12 giờ + liều bổ sung 0,75 g sau lọc máu (đối chiếu Sanford/SmPC)",
+      "crrt_dose": "Liều nạp 4,5 g (30p), sau đó 3,375–4,5 g IV mỗi 6–8 giờ (ưu tiên truyền kéo dài 3–4 giờ; tùy lưu lượng dịch lọc effluent 20–35 mL/kg/h)",
+      "arc_dose": "4,5 g IV mỗi 6 giờ (hoặc truyền kéo dài 4 giờ q6–8h / truyền liên tục 18 g/24h sau liều nạp 4,5 g) để đạt fT>MIC",
+      "hepatic_note": "Không cần chỉnh liều suy gan; lưu ý gánh natri khi xơ gan cổ trướng/suy tim.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "penicillin",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều đầu (nạp)",
+            "how": "Hòa lọ 4,5 g với 20 mL nước cất/NaCl 0,9%, pha vào 100 mL NaCl 0,9% (~120 mL), truyền 30 phút",
+            "vol": 120,
+            "min": 30
+          },
+          {
+            "lab": "Duy trì kéo dài (PK/PD)",
+            "how": "Pha 4,5 g vào 100 mL NaCl 0,9% (~120 mL), truyền kéo dài 4 giờ",
+            "vol": 120,
+            "min": 240
+          }
+        ],
+        "note": "Không trộn chung dây với aminoglycosid. Với ARC/CRRT ưu tiên truyền kéo dài hoặc truyền liên tục (nếu ổn định nhiệt độ phòng)."
+      },
+      "sources": [
+        "BYT",
+        "Sanford / ICU PK-PD"
+      ],
+      "verified": false
+    },
+    "fep": {
+      "inn": "Cefepime",
+      "group": "beta_lactam_ceph4",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "ceph4",
+        "antipseudomonal",
+        "neurotoxicity_renal",
+        "crrt_key",
+        "arc_key"
+      ],
+      "standard_dose": "2 g IV mỗi 8 giờ (truyền kéo dài 3 giờ sau liều nạp)",
+      "renal_bands": [
+        [
+          60,
+          "2 g IV mỗi 8 giờ (liều đầu 30p, duy trì truyền 3 giờ)"
+        ],
+        [
+          30,
+          "2 g IV mỗi 12 giờ"
+        ],
+        [
+          11,
+          "2 g IV mỗi 24 giờ"
+        ],
+        [
+          0,
+          "1 g IV mỗi 24 giờ (theo dõi sát bệnh não do cefepime)"
+        ]
+      ],
+      "hd_dose": "1 g IV mỗi 24 giờ, dùng sau lọc máu; theo dõi sát độc tính thần kinh",
+      "crrt_dose": "Liều nạp 2 g (30p), sau đó 1–2 g IV mỗi 8–12 giờ (truyền 3 giờ; 2 g q8h nếu lưu lượng lọc cao/Pseudomonas MIC cao; cảnh giác bệnh não)",
+      "arc_dose": "2 g IV mỗi 8 giờ truyền kéo dài 3–4 giờ (hoặc truyền liên tục 6 g/24h sau liều nạp 2 g) để tránh dưới ngưỡng MIC",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "ceph_low_cross",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều đầu (không giảm)",
+            "how": "Hòa 2 g với 10 mL nước cất, pha vào 100 mL NaCl 0,9% (~110 mL), truyền 30 phút",
+            "vol": 110,
+            "min": 30
+          },
+          {
+            "lab": "Duy trì kéo dài",
+            "how": "Pha liều duy trì vào 100 mL NaCl 0,9% (~110 mL), truyền 3 giờ",
+            "vol": 110,
+            "min": 180
+          }
+        ],
+        "note": "Cảnh giác lú lẫn, giật cơ, động kinh không co giật khi suy thận hoặc CRRT bị gián đoạn (tắc quả lọc)."
+      },
+      "sources": [
+        "BYT",
+        "Sanford / ICU PK-PD"
+      ],
+      "verified": false
+    },
+    "mem": {
+      "inn": "Meropenem",
+      "group": "carbapenem",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "carbapenem",
+        "anaerobe_cover",
+        "antipseudomonal",
+        "valproate_killer",
+        "crrt_key",
+        "arc_key"
+      ],
+      "standard_dose": "1 g IV mỗi 8 giờ (truyền kéo dài 3 giờ sau liều nạp; màng não: 2 g mỗi 8 giờ)",
+      "renal_bands": [
+        [
+          51,
+          "1 g IV mỗi 8 giờ (truyền kéo dài 3 giờ)"
+        ],
+        [
+          26,
+          "1 g IV mỗi 12 giờ"
+        ],
+        [
+          10,
+          "500 mg IV mỗi 12 giờ"
+        ],
+        [
+          0,
+          "500 mg IV mỗi 24 giờ"
+        ]
+      ],
+      "hd_dose": "500 mg IV mỗi 24 giờ, dùng sau lọc máu",
+      "crrt_dose": "Liều nạp 1 g (30p), sau đó 1 g IV mỗi 8–12 giờ truyền kéo dài 3 giờ (1 g q8h khi effluent ≥ 25–30 mL/kg/h hoặc nhiễm khuẩn nặng/MIC cao)",
+      "arc_dose": "2 g IV mỗi 8 giờ truyền kéo dài 3 giờ (hoặc 1 g mỗi 6 giờ truyền 3 giờ) để duy trì nồng độ tự do trên MIC",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "carbapenem_low_cross",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều đầu (nạp)",
+            "how": "Hòa 1 g với 20 mL nước cất, pha vào 100 mL NaCl 0,9% (~120 mL), truyền 30 phút",
+            "vol": 120,
+            "min": 30
+          },
+          {
+            "lab": "Duy trì kéo dài",
+            "how": "Pha liều duy trì trong 100 mL NaCl 0,9% (~120 mL), truyền 3 giờ",
+            "vol": 120,
+            "min": 180
+          }
+        ],
+        "note": "Độ ổn định hạn chế ở >25°C; KHÔNG pha với Glucose. Pha ngay trước khi truyền kéo dài."
+      },
+      "sources": [
+        "BYT",
+        "Sanford / ICU PK-PD"
+      ],
+      "verified": false
+    },
+    "etp": {
+      "inn": "Ertapenem",
+      "group": "carbapenem",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "carbapenem",
+        "anaerobe_cover",
+        "valproate_killer"
+      ],
+      "standard_dose": "1 g IV mỗi 24 giờ",
+      "renal_bands": [
+        [
+          31,
+          "1 g IV mỗi 24 giờ"
+        ],
+        [
+          0,
+          "500 mg IV mỗi 24 giờ"
+        ]
+      ],
+      "hd_dose": "500 mg IV mỗi 24 giờ; thêm 150 mg nếu dùng trong vòng 6 giờ trước lọc máu",
+      "crrt_dose": "500 mg – 1 g IV mỗi 24 giờ (1 g q24h nếu effluent cao hoặc nhiễm khuẩn nặng; ít dữ liệu ICU, ưu tiên Meropenem nếu sốc)",
+      "arc_dose": "1 g IV mỗi 24 giờ (cân nhắc theo dõi đáp ứng; giảm albumin máu nặng kèm ARC có thể làm tăng thanh thải)",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "carbapenem_low_cross",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều 1 g",
+            "how": "Hòa lọ 1 g với 10 mL nước cất/NaCl 0,9%, pha vào 50 mL NaCl 0,9% (~60 mL), truyền 30 phút",
+            "vol": 60,
+            "min": 30
+          }
+        ],
+        "note": "KHÔNG pha với Glucose. Không phủ Pseudomonas aeruginosa."
+      },
+      "sources": [
+        "BYT",
+        "Sanford"
+      ],
+      "verified": false
+    },
+    "caz": {
+      "inn": "Ceftazidime",
+      "group": "beta_lactam_ceph3",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "ceph3",
+        "antipseudomonal",
+        "melioidosis_active",
+        "crrt_key",
+        "arc_key"
+      ],
+      "standard_dose": "2 g IV mỗi 8 giờ (Melioidosis: 2 g mỗi 6–8 giờ)",
+      "renal_bands": [
+        [
+          51,
+          "2 g IV mỗi 8 giờ"
+        ],
+        [
+          31,
+          "2 g IV mỗi 12 giờ"
+        ],
+        [
+          16,
+          "2 g IV mỗi 24 giờ"
+        ],
+        [
+          6,
+          "1 g IV mỗi 24 giờ"
+        ],
+        [
+          0,
+          "1 g IV mỗi 48 giờ"
+        ]
+      ],
+      "hd_dose": "Liều nạp 1 g, sau đó 1 g IV sau mỗi lần lọc máu",
+      "crrt_dose": "Liều nạp 2 g, sau đó 1–2 g IV mỗi 8–12 giờ (ưu tiên truyền kéo dài 3 giờ; 2 g q8h nếu Melioidosis/effluent cao)",
+      "arc_dose": "2 g IV mỗi 6–8 giờ truyền kéo dài 3 giờ (hoặc truyền liên tục 6 g/24h sau liều nạp 2 g)",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "ceph_low_cross",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều đầu",
+            "how": "Hòa 2 g với 10 mL nước cất (xả khí CO2), pha vào 100 mL NaCl 0,9%, truyền 30 phút",
+            "vol": 110,
+            "min": 30
+          },
+          {
+            "lab": "Duy trì kéo dài",
+            "how": "Pha vào 100 mL NaCl 0,9%, truyền 3 giờ",
+            "vol": 110,
+            "min": 180
+          }
+        ],
+        "note": "Lọ hoàn nguyên tạo khí CO2 — xả khí đúng kỹ thuật."
+      },
+      "sources": [
+        "BYT",
+        "Sanford"
+      ],
+      "verified": false
+    },
+    "van": {
+      "inn": "Vancomycin",
+      "group": "glycopeptide",
+      "domain": "abx",
+      "tags": [
+        "mrsa_cover",
+        "nephrotoxic",
+        "tdm_required",
+        "crrt_key",
+        "arc_key"
+      ],
+      "weight_dosing": {
+        "load_mg_kg": 25,
+        "load_max": 3000,
+        "maint_mg_kg": 15,
+        "maint_max": 2000,
+        "step": 250,
+        "weight_type": "actual"
+      },
+      "standard_dose": "Nạp 25 mg/kg (tối đa 3 g), duy trì 15 mg/kg IV mỗi 8–12 giờ; TDM AUC/MIC 400–600",
+      "renal_bands": [
+        [
+          90,
+          "Duy trì 15 mg/kg IV mỗi 8–12 giờ; TDM AUC 400–600"
+        ],
+        [
+          50,
+          "Duy trì 15 mg/kg IV mỗi 12 giờ; theo dõi TDM"
+        ],
+        [
+          20,
+          "Duy trì 15 mg/kg IV mỗi 24 giờ; theo dõi TDM"
+        ],
+        [
+          0,
+          "Sau liều nạp, định liều tiếp theo theo nồng độ trong máu"
+        ]
+      ],
+      "hd_dose": "Liều nạp 25 mg/kg, liều tiếp theo theo nồng độ trước lọc máu",
+      "crrt_dose": "Liều nạp 25 mg/kg (tối đa 3 g), duy trì 7,5–10 mg/kg mỗi 12 giờ (hoặc 15 mg/kg mỗi 24 giờ) + BẮT BUỘC TDM sau 24 giờ để chỉnh theo lưu lượng lọc",
+      "arc_dose": "Liều nạp 25–30 mg/kg, duy trì 15–20 mg/kg mỗi 8 giờ (tổng có thể 45–60 mg/kg/ngày) hoặc truyền liên tục + BẮT BUỘC TDM sớm (dễ dưới ngưỡng điều trị!)",
+      "hepatic_note": "Không cần chỉnh liều suy gan đơn thuần.",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "prep": {
+        "dynamic": "vancomycin",
+        "note": "Nồng độ pha ≤ 5 mg/mL (đường ngoại biên), tốc độ ≤ 10 mg/phút để tránh phản ứng truyền."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/ASHP TDM"
+      ],
+      "verified": false
+    },
+    "lzd": {
+      "inn": "Linezolid",
+      "group": "oxazolidinone",
+      "domain": "abx",
+      "tags": [
+        "mrsa_cover",
+        "serotonin_risk",
+        "myelosuppression"
+      ],
+      "standard_dose": "600 mg IV/PO mỗi 12 giờ",
+      "renal_bands": [
+        [
+          0,
+          "600 mg IV/PO mỗi 12 giờ (không chỉnh liều thận; cảnh giác giảm tiểu cầu khi CrCl < 30)"
+        ]
+      ],
+      "hd_dose": "600 mg IV/PO mỗi 12 giờ (dùng sau lọc nếu trùng giờ lọc)",
+      "crrt_dose": "600 mg IV/PO mỗi 12 giờ (không cần chỉnh liều CRRT; theo dõi tiểu cầu sát)",
+      "arc_dose": "600 mg IV/PO mỗi 12 giờ (ít bị ảnh hưởng bởi ARC; ưu tiên nếu khó đạt đích Vancomycin)",
+      "hepatic_note": "Thận trọng khi xơ gan Child-Pugh C; theo dõi công thức máu hàng tuần nếu dùng > 14 ngày.",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Chai pha sẵn 600 mg",
+            "how": "Chai 600 mg/300 mL, truyền 60 phút",
+            "vol": 300,
+            "min": 60
+          }
+        ],
+        "note": "Sinh khả dụng PO ~100% — chuyển PO sớm khi ăn uống được. Tránh thuốc tăng serotonin."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "lvx": {
+      "inn": "Levofloxacin",
+      "group": "fluoroquinolone",
+      "domain": "abx",
+      "tags": [
+        "fluoroquinolone",
+        "qt_prolong",
+        "pregnancy_avoid",
+        "crrt_key",
+        "warf_booster"
+      ],
+      "standard_dose": "750 mg IV/PO mỗi 24 giờ",
+      "renal_bands": [
+        [
+          50,
+          "750 mg IV/PO mỗi 24 giờ"
+        ],
+        [
+          20,
+          "750 mg IV/PO mỗi 48 giờ"
+        ],
+        [
+          0,
+          "Liều đầu 750 mg, sau đó 500 mg mỗi 48 giờ"
+        ]
+      ],
+      "hd_dose": "Liều đầu 750 mg, sau đó 500 mg mỗi 48 giờ",
+      "crrt_dose": "Liều nạp 750 mg, sau đó 500 mg IV mỗi 24 giờ (hoặc 750 mg mỗi 48 giờ; đối chiếu lưu lượng lọc)",
+      "arc_dose": "750 mg IV/PO mỗi 24 giờ (liều trần tối đa, theo dõi đáp ứng nếu nhiễm Gram âm MIC cao)",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Chai 750 mg",
+            "how": "Chai pha sẵn 750 mg/150 mL, truyền 90 phút",
+            "vol": 150,
+            "min": 90
+          },
+          {
+            "lab": "Chai 500 mg",
+            "how": "Chai pha sẵn 500 mg/100 mL, truyền 60 phút",
+            "vol": 100,
+            "min": 60
+          }
+        ],
+        "note": "Không truyền nhanh < 60–90 phút. Tránh uống cùng Ca, Fe, Mg, Al. Loại trừ lao phổi trước khi đơn trị."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "azm": {
+      "inn": "Azithromycin",
+      "group": "macrolide",
+      "domain": "abx",
+      "tags": [
+        "macrolide",
+        "qt_prolong",
+        "atypical_cover",
+        "warf_booster"
+      ],
+      "standard_dose": "500 mg IV/PO mỗi 24 giờ",
+      "renal_bands": [
+        [
+          0,
+          "500 mg IV/PO mỗi 24 giờ (không cần chỉnh liều thận)"
+        ]
+      ],
+      "hd_dose": "500 mg IV/PO mỗi 24 giờ",
+      "crrt_dose": "500 mg IV/PO mỗi 24 giờ (không cần chỉnh liều CRRT)",
+      "arc_dose": "500 mg IV/PO mỗi 24 giờ (thải trừ chủ yếu qua mật)",
+      "hepatic_note": "Thận trọng khi suy gan nặng/ứ mật.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều 500 mg IV",
+            "how": "Hòa lọ 500 mg với 4,8 mL nước cất, pha vào 250 mL NaCl 0,9%, truyền 60 phút",
+            "vol": 255,
+            "min": 60
+          }
+        ],
+        "note": "Kiểm tra QTc nền và các thuốc kéo dài QT dùng kèm."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "mtz": {
+      "inn": "Metronidazole",
+      "group": "nitroimidazole",
+      "domain": "abx",
+      "tags": [
+        "anaerobe_cover",
+        "hepatic_adjust",
+        "warf_booster"
+      ],
+      "standard_dose": "500 mg IV/PO mỗi 8 giờ",
+      "renal_bands": [
+        [
+          10,
+          "500 mg IV/PO mỗi 8 giờ"
+        ],
+        [
+          0,
+          "500 mg mỗi 8–12 giờ (thận trọng tích lũy chất chuyển hóa)"
+        ]
+      ],
+      "hd_dose": "500 mg mỗi 8–12 giờ (dùng sau lọc nếu trùng lịch)",
+      "crrt_dose": "500 mg IV/PO mỗi 8 giờ (được lọc qua CRRT tốt, không cần giảm liều trừ khi kèm suy gan Child-Pugh C)",
+      "arc_dose": "500 mg IV/PO mỗi 8 giờ",
+      "hepatic_note": "Xơ gan Child-Pugh C: giảm 50% liều (500 mg mỗi 12 giờ).",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Chai 500 mg",
+            "how": "Chai pha sẵn 500 mg/100 mL, truyền 30–60 phút",
+            "vol": 100,
+            "min": 60
+          }
+        ],
+        "note": "Không phối hợp thêm khi đã dùng TZP, Meropenem hoặc Ertapenem (trừ C. difficile/áp xe đặc biệt)."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "amk": {
+      "inn": "Amikacin",
+      "group": "aminoglycoside",
+      "domain": "abx",
+      "tags": [
+        "aminoglycoside",
+        "nephrotoxic",
+        "antipseudomonal",
+        "pregnancy_avoid",
+        "tdm_required",
+        "crrt_key",
+        "arc_key"
+      ],
+      "weight_dosing": {
+        "maint_mg_kg": 15,
+        "maint_max": 1500,
+        "step": 50,
+        "weight_type": "dosing"
+      },
+      "standard_dose": "15 mg/kg IV mỗi 24 giờ (tối đa 1,5 g/ngày; sốc nhiễm khuẩn cân nhắc liều đầu 20–25 mg/kg)",
+      "renal_bands": [
+        [
+          60,
+          "15 mg/kg IV mỗi 24 giờ"
+        ],
+        [
+          40,
+          "15 mg/kg IV mỗi 36 giờ"
+        ],
+        [
+          20,
+          "15 mg/kg IV mỗi 48 giờ"
+        ],
+        [
+          0,
+          "1 liều nạp, các liều sau chỉnh theo TDM"
+        ]
+      ],
+      "hd_dose": "Dùng sau lọc máu, chỉnh theo nồng độ (TDM)",
+      "crrt_dose": "Liều nạp 20–25 mg/kg (nếu sốc), duy trì 7,5–10 mg/kg mỗi 24–48 giờ + BẮT BUỘC TDM trước khi lặp liều",
+      "arc_dose": "20–25 mg/kg IV mỗi 24 giờ (đạt Cmax/MIC ≥ 8–10) + theo dõi TDM nồng độ đáy & creatinin",
+      "hepatic_note": "Xơ gan nặng tăng nguy cơ độc thận.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "prep": {
+        "dynamic": "amikacin",
+        "note": "Không pha chung dây với Beta-lactam. Theo dõi creatinin hàng ngày và thính giác."
+      },
+      "sources": [
+        "BYT",
+        "Sanford"
+      ],
+      "verified": false
+    },
+    "dox": {
+      "inn": "Doxycycline",
+      "group": "tetracycline",
+      "domain": "abx",
+      "tags": [
+        "tetracycline",
+        "atypical_cover",
+        "rickettsia_cover",
+        "pregnancy_avoid"
+      ],
+      "standard_dose": "100 mg PO/IV mỗi 12 giờ",
+      "renal_bands": [
+        [
+          0,
+          "100 mg PO/IV mỗi 12 giờ (không cần chỉnh liều thận)"
+        ]
+      ],
+      "hd_dose": "100 mg PO/IV mỗi 12 giờ",
+      "crrt_dose": "100 mg PO/IV mỗi 12 giờ (không cần chỉnh liều CRRT)",
+      "arc_dose": "100 mg PO/IV mỗi 12 giờ",
+      "hepatic_note": "Thận trọng khi suy gan nặng.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều 100 mg IV",
+            "how": "Hòa lọ 100 mg với 10 mL nước cất, pha vào 250 mL NaCl 0,9% hoặc G5%, truyền ≥ 60 phút",
+            "vol": 260,
+            "min": 60
+          }
+        ],
+        "note": "Tránh ánh sáng khi truyền. Ưu tiên đường uống nếu uống được."
+      },
+      "sources": [
+        "BYT",
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "atm": {
+      "inn": "Aztreonam",
+      "group": "monobactam",
+      "domain": "abx",
+      "tags": [
+        "monobactam",
+        "antipseudomonal",
+        "crrt_key",
+        "arc_key"
+      ],
+      "standard_dose": "2 g IV mỗi 8 giờ",
+      "renal_bands": [
+        [
+          31,
+          "2 g IV mỗi 8 giờ"
+        ],
+        [
+          10,
+          "Liều đầu 2 g, sau đó 1 g IV mỗi 8 giờ"
+        ],
+        [
+          0,
+          "Liều đầu 2 g, sau đó 500 mg IV mỗi 8 giờ"
+        ]
+      ],
+      "hd_dose": "Liều đầu 2 g, sau đó 500 mg mỗi 8 giờ; bổ sung 250 mg sau lọc nếu nặng",
+      "crrt_dose": "Liều nạp 2 g, sau đó 1–2 g IV mỗi 8–12 giờ (đối chiếu lưu lượng lọc)",
+      "arc_dose": "2 g IV mỗi 6–8 giờ (ưu tiên truyền kéo dài 3 giờ)",
+      "hepatic_note": "Thận trọng khi suy gan nặng.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "monobactam_safe",
+      "beta_lactam_loading": true,
+      "prep": {
+        "steps": [
+          {
+            "lab": "Liều 2 g",
+            "how": "Hòa 2 g với 20 mL nước cất, pha vào 100 mL NaCl 0,9%, truyền 30 phút",
+            "vol": 120,
+            "min": 30
+          }
+        ],
+        "note": "An toàn khi dị ứng nặng penicillin (trừ dị ứng ceftazidime). Không phủ Gram dương hoặc kỵ khí."
+      },
+      "sources": [
+        "IDSA/Sanford"
+      ],
+      "verified": false
+    },
+    "amx": {
+      "inn": "Amoxicillin",
+      "group": "penicillin",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "penicillin"
+      ],
+      "standard_dose": "1 g PO mỗi 8 giờ (CAP ngoại trú)",
+      "renal_bands": [
+        [
+          31,
+          "1 g PO mỗi 8 giờ"
+        ],
+        [
+          10,
+          "500 mg PO mỗi 12 giờ"
+        ],
+        [
+          0,
+          "500 mg PO mỗi 24 giờ"
+        ]
+      ],
+      "hd_dose": "500 mg PO mỗi 24 giờ + bổ sung liều sau lọc",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "penicillin",
+      "sources": [
+        "BYT",
+        "IDSA"
+      ],
+      "verified": false
+    },
+    "amc": {
+      "inn": "Amoxicillin-clavulanate",
+      "group": "penicillin_bli",
+      "domain": "abx",
+      "tags": [
+        "beta_lactam",
+        "penicillin",
+        "anaerobe_cover"
+      ],
+      "standard_dose": "875/125 mg PO mỗi 12 giờ",
+      "renal_bands": [
+        [
+          30,
+          "875/125 mg PO mỗi 12 giờ"
+        ],
+        [
+          10,
+          "500/125 mg PO mỗi 12 giờ (tránh viên 875 mg khi CrCl < 30)"
+        ],
+        [
+          0,
+          "500/125 mg PO mỗi 24 giờ"
+        ]
+      ],
+      "hd_dose": "500/125 mg PO mỗi 24 giờ + bổ sung sau lọc",
+      "hepatic_note": "Thận trọng tiền sử vàng da ứ mật do thuốc.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "penicillin",
+      "sources": [
+        "BYT",
+        "IDSA"
+      ],
+      "verified": false
+    },
+    "arni": {
+      "inn": "Sacubitril/Valsartan (ARNI)",
+      "group": "arni",
+      "domain": "cardio",
+      "tags": [
+        "raas_blocker",
+        "hyperkalemia_risk",
+        "hypotension_risk",
+        "pregnancy_avoid"
+      ],
+      "standard_dose": "Khởi đầu 49/51 mg (24/26 mg nếu SBP thấp/suy thận) PO x 2 lần/ngày; đích 97/103 mg x 2",
+      "renal_bands": [
+        [
+          30,
+          "Liều khởi đầu 49/51 mg x 2 lần/ngày (24/26 mg nếu chưa dùng ACEi/ARB)"
+        ],
+        [
+          15,
+          "Cân nhắc khởi đầu 24/26 mg x 2 lần/ngày, theo dõi sát eGFR & K+"
+        ],
+        [
+          0,
+          "Dữ liệu hạn chế / tránh dùng nếu suy thận giai đoạn cuối không rõ chỉ định"
+        ]
+      ],
+      "hd_dose": "Thận trọng / hội chẩn Tim mạch - Thận",
+      "crrt_dose": "Tạm ngừng khi đang sốc/CRRT cấp tính (nguy cơ tụt huyết áp & tăng K+)",
+      "hepatic_note": "Child-Pugh B: khởi đầu 24/26 mg x 2. Child-Pugh C: CHỐNG CHỈ ĐỊNH.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC HF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "acei": {
+      "inn": "Enalapril / Perindopril (ACEi)",
+      "group": "acei",
+      "domain": "cardio",
+      "tags": [
+        "raas_blocker",
+        "hyperkalemia_risk",
+        "hypotension_risk",
+        "pregnancy_avoid"
+      ],
+      "standard_dose": "Khởi đầu liều thấp, chỉnh liều mỗi 2 tuần đến liều đích dung nạp",
+      "renal_bands": [
+        [
+          30,
+          "Liều tiêu chuẩn; kiểm tra Creatinin & K+ sau 1–2 tuần"
+        ],
+        [
+          0,
+          "Khởi đầu liều thấp nhất, theo dõi sát eGFR (ngừng/giảm nếu K+ > 5,5 hoặc Cr tăng > 30–50%)"
+        ]
+      ],
+      "hd_dose": "Chỉnh liều thấp, lưu ý loại trừ qua lọc máu tùy hoạt chất",
+      "crrt_dose": "Tạm ngừng khi huyết động không ổn định / CRRT cấp tính",
+      "hepatic_note": "Theo dõi huyết áp ở xơ gan cổ trướng.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC HF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "mra": {
+      "inn": "Spironolactone / Eplerenone (MRA)",
+      "group": "mra",
+      "domain": "cardio",
+      "tags": [
+        "hyperkalemia_risk",
+        "potassium_sparing"
+      ],
+      "standard_dose": "25 mg PO x 1 lần/ngày (đích 50 mg/ngày nếu dung nạp)",
+      "renal_bands": [
+        [
+          30,
+          "25–50 mg PO mỗi ngày nếu K+ ≤ 5,0 mmol/L"
+        ],
+        [
+          0,
+          "TRÁNH DÙNG khi eGFR < 30 mL/phút/1,73m² hoặc K+ > 5,0 mmol/L"
+        ]
+      ],
+      "hd_dose": "Thường tránh dùng do nguy cơ tăng K+ máu",
+      "crrt_dose": "Thường tạm ngừng trong CRRT cấp tính",
+      "hepatic_note": "Dùng được trong xơ gan cổ trướng (Spironolactone) nhưng theo dõi sát K+, Na+.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC HF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "sglt2i": {
+      "inn": "Dapagliflozin / Empagliflozin (SGLT2i)",
+      "group": "sglt2i",
+      "domain": "endo",
+      "tags": [
+        "sglt2i",
+        "dka_risk",
+        "cardiorenal_protect"
+      ],
+      "standard_dose": "10 mg PO x 1 lần/ngày (bảo vệ tim-thận độc lập HbA1c)",
+      "renal_bands": [
+        [
+          20,
+          "10 mg PO mỗi ngày (khởi trị được đến eGFR ≥ 20–25 tùy hoạt chất theo SmPC/ESC/ADA)"
+        ],
+        [
+          0,
+          "Không khuyến cáo khởi trị mới khi eGFR < 20; đối chiếu SmPC từng thuốc"
+        ]
+      ],
+      "hd_dose": "Không khuyến cáo khởi trị trên bệnh nhân lọc máu",
+      "crrt_dose": "TẠM NGỪNG khi đang nằm ICU / CRRT / sepsis (nguy cơ nhiễm toan ceton euglycemic DKA!)",
+      "hepatic_note": "Child-Pugh C: thận trọng/khởi đầu liều thấp theo nhãn.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA",
+        "ESC HF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "apix": {
+      "inn": "Apixaban (DOAC)",
+      "group": "doac",
+      "domain": "cardio",
+      "tags": [
+        "anticoagulant",
+        "bleeding_risk",
+        "cyp3a4_pgp_substrate",
+        "antithrombotic"
+      ],
+      "standard_dose": "5 mg PO x 2 lần/ngày (giảm còn 2,5 mg x 2 nếu ≥ 2 tiêu chí: Tuổi ≥ 80, Cân ≤ 60 kg, Cr ≥ 133 µmol/L)",
+      "renal_bands": [
+        [
+          30,
+          "5 mg x 2 lần/ngày (hoặc 2,5 mg x 2 nếu đủ ≥ 2 tiêu chí ABC)"
+        ],
+        [
+          15,
+          "2,5 mg x 2 lần/ngày (đối chiếu nhãn EMA/ESC khi CrCl 15–29)"
+        ],
+        [
+          0,
+          "Tránh dùng khi CrCl < 15 mL/phút theo ESC/EMA (đối chiếu nhãn cục bộ)"
+        ]
+      ],
+      "hd_dose": "Chưa khuyến cáo rộng rãi theo ESC/EMA; đối chiếu phác đồ nội viện",
+      "crrt_dose": "TRÁNH DÙNG trong CRRT (khó theo dõi & đảo ngược) — chuyển sang Heparin không phân đoạn (UFH)",
+      "hepatic_note": "Child-Pugh C: CHỐNG CHỈ ĐỊNH.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC AF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "riva": {
+      "inn": "Rivaroxaban (DOAC)",
+      "group": "doac",
+      "domain": "cardio",
+      "tags": [
+        "anticoagulant",
+        "bleeding_risk",
+        "cyp3a4_pgp_substrate",
+        "antithrombotic"
+      ],
+      "standard_dose": "20 mg PO x 1 lần/ngày uống CÙNG BỮA ĂN",
+      "renal_bands": [
+        [
+          50,
+          "20 mg PO x 1 lần/ngày (uống cùng bữa ăn)"
+        ],
+        [
+          15,
+          "15 mg PO x 1 lần/ngày (uống cùng bữa ăn; thận trọng CrCl 15–29)"
+        ],
+        [
+          0,
+          "CHỐNG CHỈ ĐỊNH khi CrCl < 15 mL/phút"
+        ]
+      ],
+      "hd_dose": "CHỐNG CHỈ ĐỊNH",
+      "crrt_dose": "CHỐNG CHỈ ĐỊNH — chuyển sang Heparin không phân đoạn (UFH)",
+      "hepatic_note": "Child-Pugh B/C kèm rối loạn đông máu: CHỐNG CHỈ ĐỊNH.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC AF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "warf": {
+      "inn": "Warfarin / Acenocoumarol (VKA)",
+      "group": "vka",
+      "domain": "cardio",
+      "tags": [
+        "anticoagulant",
+        "bleeding_risk",
+        "antithrombotic",
+        "narrow_ti",
+        "tdm_required"
+      ],
+      "standard_dose": "Chỉnh liều cá thể theo INR đích (thường 2,0–3,0; van tim cơ học 2,5–3,5)",
+      "renal_bands": [
+        [
+          0,
+          "Không chỉnh liều cố định theo CrCl, nhưng suy thận nặng làm tăng nguy cơ xuất huyết & dao động INR — theo dõi INR sát"
+        ]
+      ],
+      "hd_dose": "Dùng được (nhất là van tim cơ học), chỉnh theo INR sát",
+      "crrt_dose": "Thường tạm chuyển sang UFH tĩnh mạch khi đang CRRT cấp tính",
+      "hepatic_note": "Suy gan giảm tổng hợp yếu tố đông máu — tăng mạnh độ nhạy VKA và nguy cơ chảy máu.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC AF/VHD",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "enox": {
+      "inn": "Enoxaparin (LMWH)",
+      "group": "lmwh",
+      "domain": "cardio",
+      "tags": [
+        "anticoagulant",
+        "bleeding_risk",
+        "antithrombotic",
+        "crrt_key"
+      ],
+      "standard_dose": "Điều trị ACS/VTE: 1 mg/kg SC mỗi 12 giờ (≥75 tuổi trong STEMI: 0,75 mg/kg q12h). Dự phòng VTE: 40 mg SC q24h",
+      "renal_bands": [
+        [
+          30,
+          "Điều trị: 1 mg/kg SC mỗi 12 giờ | Dự phòng: 40 mg SC mỗi 24 giờ"
+        ],
+        [
+          15,
+          "GIẢM 50% LIỀU: Điều trị 1 mg/kg SC mỗi 24 giờ | Dự phòng 20–30 mg SC mỗi 24 giờ (theo dõi anti-Xa nếu có)"
+        ],
+        [
+          0,
+          "TRÁNH DÙNG (nguy cơ tích lũy xuất huyết nặng) — chuyển sang Heparin không phân đoạn (UFH)"
+        ]
+      ],
+      "hd_dose": "TRÁNH DÙNG — ưu tiên Heparin không phân đoạn (UFH)",
+      "crrt_dose": "TRÁNH DÙNG liều điều trị trong CRRT do tích lũy khó dự đoán — chuyển sang UFH theo aPTT",
+      "arc_dose": "Cân nhắc theo dõi anti-Xa đỉnh (4 giờ sau tiêm) ở bệnh nhân ICU có ARC hoặc béo phì nặng (>120 kg)",
+      "hepatic_note": "Thận trọng khi xơ gan kèm rối loạn đông máu / giảm tiểu cầu.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "ufh": {
+      "inn": "Heparin không phân đoạn (UFH)",
+      "group": "ufh",
+      "domain": "cardio",
+      "tags": [
+        "anticoagulant",
+        "bleeding_risk",
+        "antithrombotic",
+        "tdm_required"
+      ],
+      "standard_dose": "ACS: Bolus 60–70 UI/kg (tối đa 4000–5000 UI), truyền 12 UI/kg/giờ (tối đa 1000 UI/h), chỉnh theo aPTT đích",
+      "renal_bands": [
+        [
+          0,
+          "Ưu tiên hàng đầu khi CrCl < 30 mL/phút (không thải trừ phụ thuộc thận; đảo ngược nhanh bằng Protamine)"
+        ]
+      ],
+      "hd_dose": "Ưu tiên sử dụng — chỉnh tốc độ bơm tiêm điện theo aPTT/ACT",
+      "crrt_dose": "Lựa chọn ưu tiên cho kháng đông toàn thân hoặc màng lọc CRRT (chỉnh theo aPTT / phác đồ ICU)",
+      "hepatic_note": "Theo dõi aPTT và tiểu cầu (cảnh giác HIT — giảm tiểu cầu do Heparin).",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Pha bơm tiêm điện chuẩn (500 UI/mL)",
+            "how": "Pha 25.000 UI Heparin vào NaCl 0,9% đủ 50 mL (500 UI/mL); VD tốc độ 1000 UI/giờ = 2 mL/giờ bằng bơm tiêm điện",
+            "vol": 50,
+            "min": 1500
+          }
+        ],
+        "note": "BẮT BUỘC dùng bơm tiêm điện (không truyền nhỏ giọt tự do). Kiểm tra aPTT mỗi 6 giờ khi chỉnh liều và tiểu cầu định kỳ loại trừ HIT."
+      },
+      "sources": [
+        "ESC ACS",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "asa": {
+      "inn": "Aspirin (Acid acetylsalicylic)",
+      "group": "antiplatelet_asa",
+      "domain": "cardio",
+      "tags": [
+        "antiplatelet",
+        "antithrombotic",
+        "bleeding_risk"
+      ],
+      "standard_dose": "ACS nạp: 150–300 mg PO nhai (không bao tan ruột); duy trì: 75–100 mg PO mỗi ngày",
+      "renal_bands": [
+        [
+          0,
+          "75–100 mg PO mỗi ngày (không cần chỉnh liều thận; theo dõi xuất huyết tiêu hóa khi CKD nặng)"
+        ]
+      ],
+      "hd_dose": "75–100 mg PO mỗi ngày",
+      "hepatic_note": "Thận trọng khi xơ gan Child-Pugh C / giãn tĩnh mạch thực quản.",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "clop": {
+      "inn": "Clopidogrel (P2Y12i)",
+      "group": "p2y12",
+      "domain": "cardio",
+      "tags": [
+        "antiplatelet",
+        "antithrombotic",
+        "bleeding_risk",
+        "cyp2c19_prodrug"
+      ],
+      "standard_dose": "Nạp 300–600 mg PO (tùy chỉ định PCI/tiêu sợi huyết), duy trì 75 mg PO mỗi ngày",
+      "renal_bands": [
+        [
+          0,
+          "75 mg PO mỗi ngày (không cần chỉnh liều suy thận)"
+        ]
+      ],
+      "hd_dose": "75 mg PO mỗi ngày",
+      "hepatic_note": "Thận trọng suy gan nặng (giảm hoạt hóa qua gan & tăng nguy cơ chảy máu).",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS/AF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "tica": {
+      "inn": "Ticagrelor (P2Y12i mạnh)",
+      "group": "p2y12",
+      "domain": "cardio",
+      "tags": [
+        "antiplatelet",
+        "antithrombotic",
+        "bleeding_risk",
+        "potent_p2y12"
+      ],
+      "standard_dose": "Nạp 180 mg PO, duy trì 90 mg PO x 2 lần/ngày (Aspirin dùng kèm PHẢI ≤ 100 mg/ngày)",
+      "renal_bands": [
+        [
+          0,
+          "90 mg PO x 2 lần/ngày (không cần chỉnh liều suy thận; lưu ý không dùng trong phác đồ ba thuốc kèm kháng đông)"
+        ]
+      ],
+      "hd_dose": "Dữ liệu hạn chế / thận trọng nguy cơ chảy máu",
+      "hepatic_note": "Child-Pugh C (suy gan nặng): CHỐNG CHỈ ĐỊNH (tăng nồng độ và nguy cơ chảy máu).",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "statin": {
+      "inn": "Atorvastatin / Rosuvastatin (Statin cường độ cao)",
+      "group": "statin",
+      "domain": "cardio",
+      "tags": [
+        "lipid_lowering"
+      ],
+      "standard_dose": "ACS/ASCVD: Atorvastatin 40–80 mg hoặc Rosuvastatin 20–40 mg PO x 1 lần/ngày",
+      "renal_bands": [
+        [
+          30,
+          "Atorvastatin 40–80 mg hoặc Rosuvastatin 10–20 mg (người châu Á khởi đầu Rosuvastatin thận trọng, tránh 40 mg nếu nguy cơ bệnh cơ)"
+        ],
+        [
+          0,
+          "Ưu tiên Atorvastatin (không cần chỉnh liều thận); CHỐNG CHỈ ĐỊNH Rosuvastatin > 10 mg (tránh dùng khi CrCl < 30 theo nhiều nhãn)"
+        ]
+      ],
+      "hd_dose": "Ưu tiên Atorvastatin nếu đang dùng sẵn; thận trọng khởi trị mới trên HD không có ACS",
+      "hepatic_note": "Chống chỉ định bệnh gan tiến triển hoặc tăng men gan không rõ nguyên nhân > 3x ULN.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS/Dyslipidemia",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "ppi_ome": {
+      "inn": "Omeprazole / Esomeprazole (PPI ức chế CYP2C19)",
+      "group": "ppi",
+      "domain": "other",
+      "tags": [
+        "ppi",
+        "cyp2c19_inhibitor"
+      ],
+      "standard_dose": "20–40 mg PO/IV mỗi ngày",
+      "renal_bands": [
+        [
+          0,
+          "Không cần chỉnh liều thận"
+        ]
+      ],
+      "hd_dose": "Không cần chỉnh liều",
+      "hepatic_note": "Giảm liều tối đa 20 mg/ngày khi xơ gan Child-Pugh C.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS",
+        "FDA"
+      ],
+      "verified": false
+    },
+    "ppi_pan": {
+      "inn": "Pantoprazole / Rabeprazole (PPI ít tương tác CYP2C19)",
+      "group": "ppi",
+      "domain": "other",
+      "tags": [
+        "ppi",
+        "ppi_clopidogrel_safe"
+      ],
+      "standard_dose": "Pantoprazole 40 mg hoặc Rabeprazole 20 mg PO mỗi ngày (trước ăn sáng 30 phút)",
+      "renal_bands": [
+        [
+          0,
+          "Không cần chỉnh liều thận"
+        ]
+      ],
+      "hd_dose": "Không cần chỉnh liều",
+      "hepatic_note": "Thận trọng khi xơ gan nặng (tối đa 20 mg Pantoprazole nếu suy gan nặng).",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC ACS",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "amio": {
+      "inn": "Amiodarone",
+      "group": "antiarrhythmic_iii",
+      "domain": "cardio",
+      "tags": [
+        "qt_prolong",
+        "cyp_pgp_inhibitor",
+        "bradycardia_risk",
+        "warf_booster"
+      ],
+      "standard_dose": "Duy trì 100–200 mg PO x 1 lần/ngày",
+      "renal_bands": [
+        [
+          0,
+          "Không cần chỉnh liều suy thận"
+        ]
+      ],
+      "hd_dose": "Không cần chỉnh liều",
+      "hepatic_note": "Theo dõi men gan định kỳ; tránh khi suy gan nặng/tổn thương gan do thuốc.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC AF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "digo": {
+      "inn": "Digoxin",
+      "group": "cardiac_glycoside",
+      "domain": "cardio",
+      "tags": [
+        "tdm_required",
+        "bradycardia_risk",
+        "narrow_ti"
+      ],
+      "standard_dose": "0,0625–0,125 mg PO x 1 lần/ngày (đích nồng độ 0,5–0,9 ng/mL)",
+      "renal_bands": [
+        [
+          50,
+          "0,125–0,25 mg PO mỗi ngày (người cao tuổi thường ≤ 0,125 mg)"
+        ],
+        [
+          30,
+          "0,0625–0,125 mg PO mỗi ngày; theo dõi nồng độ & K+"
+        ],
+        [
+          0,
+          "0,0625 mg mỗi ngày hoặc cách ngày; nguy cơ ngộ độc cao"
+        ]
+      ],
+      "hd_dose": "0,0625 mg cách ngày, theo dõi nồng độ & K+ sát",
+      "crrt_dose": "0,0625 mg cách ngày hoặc tạm ngừng — theo dõi nồng độ & K+ sát (thải qua CRRT kém)",
+      "hepatic_note": "Không cần chỉnh liều suy gan.",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ESC AF/HF",
+        "BYT"
+      ],
+      "verified": false
+    },
+    "metf": {
+      "inn": "Metformin",
+      "group": "biguanide",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "lactic_acidosis_risk"
+      ],
+      "standard_dose": "500–1000 mg PO x 2 lần/ngày (tối đa 2000–2550 mg/ngày), uống trong/ngay sau bữa ăn",
+      "renal_bands": [
+        [
+          45,
+          "Liều tối đa 2000 mg/ngày (theo dõi eGFR định kỳ mỗi 6–12 tháng)"
+        ],
+        [
+          30,
+          "GIẢM 50% LIỀU (tối đa 1000 mg/ngày), KHÔNG khởi trị mới; theo dõi eGFR mỗi 3 tháng"
+        ],
+        [
+          0,
+          "CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI khi eGFR < 30 mL/phút/1,73m² (nguy cơ nhiễm toan lactic)"
+        ]
+      ],
+      "hd_dose": "CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI",
+      "crrt_dose": "CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI — ngừng ngay, chuyển sang Insulin nội viện",
+      "hepatic_note": "Child-Pugh C / suy gan nặng / nghiện rượu: CHỐNG CHỈ ĐỊNH (tăng nguy cơ nhiễm toan lactic).",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA Standards",
+        "BYT ĐTĐ"
+      ],
+      "verified": false
+    },
+    "glp1": {
+      "inn": "Semaglutide / Liraglutide / Dulaglutide (GLP-1 RA)",
+      "group": "glp1_ra",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "incretin_axis",
+        "cardiorenal_protect"
+      ],
+      "standard_dose": "Chỉnh liều tăng dần theo từng hoạt chất (VD: Semaglutide SC 0,25 -> 0,5 -> 1 mg/tuần)",
+      "renal_bands": [
+        [
+          15,
+          "Không cần chỉnh liều thận đối với Semaglutide/Liraglutide/Dulaglutide; theo dõi mất nước do nôn/tiêu chảy gây AKI"
+        ],
+        [
+          0,
+          "Dữ liệu hạn chế khi eGFR < 15; thận trọng theo nhãn từng biệt dược"
+        ]
+      ],
+      "hd_dose": "Thận trọng / đối chiếu nhãn từng biệt dược",
+      "crrt_dose": "Tạm ngừng trong giai đoạn hồi sức cấp tính — kiểm soát đường huyết bằng Insulin",
+      "hepatic_note": "Không cần chỉnh liều cố định nhưng thận trọng khi suy gan nặng.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA Standards",
+        "ESC CVD-DM"
+      ],
+      "verified": false
+    },
+    "dpp4": {
+      "inn": "Sitagliptin / Linagliptin (DPP-4i)",
+      "group": "dpp4i",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "incretin_axis"
+      ],
+      "standard_dose": "Sitagliptin 100 mg PO x 1 lần/ngày | Linagliptin 5 mg PO x 1 lần/ngày",
+      "renal_bands": [
+        [
+          45,
+          "Sitagliptin 100 mg/ngày | Linagliptin 5 mg/ngày"
+        ],
+        [
+          30,
+          "Sitagliptin giảm còn 50 mg/ngày | Linagliptin giữ nguyên 5 mg/ngày"
+        ],
+        [
+          0,
+          "Sitagliptin giảm còn 25 mg/ngày | Linagliptin giữ nguyên 5 mg/ngày (ưu tiên Linagliptin khi CKD nặng)"
+        ]
+      ],
+      "hd_dose": "Sitagliptin 25 mg/ngày | Linagliptin 5 mg/ngày",
+      "crrt_dose": "Ưu tiên Insulin nội viện khi bệnh nhân nặng; Linagliptin không cần chỉnh liều nếu bệnh ổn",
+      "hepatic_note": "Thận trọng khi suy gan nặng (tránh Vildagliptin nếu men gan tăng).",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA Standards",
+        "BYT ĐTĐ"
+      ],
+      "verified": false
+    },
+    "su": {
+      "inn": "Gliclazide MR / Glimepiride (Sulfonylurea)",
+      "group": "sulfonylurea",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "hypoglycemia_high"
+      ],
+      "standard_dose": "Gliclazide MR 30–120 mg hoặc Glimepiride 1–4 mg PO trước ăn sáng",
+      "renal_bands": [
+        [
+          45,
+          "Dùng liều thấp nhất có hiệu quả; hướng dẫn nhận biết hạ đường huyết"
+        ],
+        [
+          30,
+          "Thận trọng cao — giảm liều (ưu tiên Gliclazide hơn Glimepiride; TRÁNH Glibenclamide)"
+        ],
+        [
+          0,
+          "TRÁNH DÙNG khi eGFR < 30 (nguy cơ hạ đường huyết nặng kéo dài) — đổi sang DPP-4i/Insulin chỉnh liều"
+        ]
+      ],
+      "hd_dose": "TRÁNH DÙNG — nguy cơ hạ đường huyết kéo dài nghiêm trọng",
+      "crrt_dose": "NGỪNG NGAY trong nội viện/CRRT — chuyển sang Insulin",
+      "hepatic_note": "Child-Pugh B/C: tránh dùng do tăng nguy cơ hạ đường huyết nặng.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA Standards",
+        "BYT ĐTĐ"
+      ],
+      "verified": false
+    },
+    "ins_b": {
+      "inn": "Insulin nền (Glargine / Degludec / NPH)",
+      "group": "insulin_basal",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "insulin",
+        "hypoglycemia_high"
+      ],
+      "standard_dose": "Ngoại trú: 10 UI hoặc 0,1–0,2 UI/kg/ngày. Nội viện (Basal-Bolus): tổng 0,3–0,5 UI/kg/ngày (50% nền, 50% nhanh)",
+      "renal_bands": [
+        [
+          45,
+          "Chỉnh liều theo đường huyết đói (đích nội viện thường 7,8–10,0 mmol/L)"
+        ],
+        [
+          15,
+          "GIẢM 25–50% LIỀU KHỞI ĐẦU (khởi tổng 0,2–0,3 UI/kg/ngày) do giảm thanh thải insulin tại thận"
+        ],
+        [
+          0,
+          "Giảm mạnh liều (~50%), theo dõi sát đường huyết mao mạch 4–6 lần/ngày phòng hạ đường huyết"
+        ]
+      ],
+      "hd_dose": "Giảm liều ~25–50% (nhất là ngày lọc máu), theo dõi đường huyết sát",
+      "crrt_dose": "Trong ICU/CRRT huyết động không ổn định: ưu tiên bơm tiêm điện Insulin tĩnh mạch (chỉnh theo protocol đường huyết 7,8–10,0 mmol/L)",
+      "hepatic_note": "Xơ gan giảm dự trữ glycogen — giảm liều insulin và theo dõi sát hạ đường huyết.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "sources": [
+        "ADA Inpatient Glycemic Care",
+        "BYT ĐTĐ"
+      ],
+      "verified": false
+    },
+    "ins_r": {
+      "inn": "Insulin nhanh / Bolus (Aspart / Lispro / Regular)",
+      "group": "insulin_bolus",
+      "domain": "endo",
+      "tags": [
+        "antidiabetic",
+        "insulin",
+        "hypoglycemia_high"
+      ],
+      "standard_dose": "Phối hợp Insulin nền (Basal-Bolus) trước 3 bữa ăn chính hoặc hiệu chỉnh liều; ICU: truyền tĩnh mạch liên tục Regular Insulin",
+      "renal_bands": [
+        [
+          45,
+          "Chỉnh theo bữa ăn & đường huyết mao mạch; tránh dùng đơn trị Sliding Scale kéo dài"
+        ],
+        [
+          0,
+          "Giảm liều hiệu chỉnh (correction scale nhạy cảm hơn) do thời gian tác dụng kéo dài khi suy thận"
+        ]
+      ],
+      "hd_dose": "Giảm liều hiệu chỉnh, theo dõi đường huyết trước/sau ăn",
+      "crrt_dose": "Truyền tĩnh mạch bơm tiêm điện (Regular Insulin 1 UI/mL trong NaCl 0,9%) theo phác đồ ICU, kiểm tra ĐH mỗi 1–2 giờ",
+      "hepatic_note": "Cảnh giác hạ đường huyết ở xơ gan nặng.",
+      "pregnancy_risk": "ok",
+      "allergy_group": "non_bl",
+      "prep": {
+        "steps": [
+          {
+            "lab": "Bơm tiêm điện Insulin ICU (1 UI/mL)",
+            "how": "Pha 50 UI Regular Insulin vào NaCl 0,9% đủ 50 mL (xả bỏ 20 mL dịch đầu qua dây truyền để bão hòa hấp phụ nhựa), chạy bơm tiêm điện theo phác đồ ĐH",
+            "vol": 50,
+            "min": 600
+          }
+        ],
+        "note": "BẮT BUỘC theo dõi Kali máu (Insulin đẩy K+ vào tế bào gây hạ K+ máu nặng) và đường huyết mỗi 1–2 giờ khi truyền TM."
+      },
+      "sources": [
+        "ADA Inpatient Glycemic Care",
+        "BYT ĐTĐ"
+      ],
+      "verified": false
+    },
+    "valp": {
+      "inn": "Acid valproic / Natri valproat",
+      "group": "antiepileptic",
+      "domain": "other",
+      "tags": [
+        "valproate",
+        "pregnancy_avoid"
+      ],
+      "standard_dose": "Theo chỉ định Thần kinh",
+      "renal_bands": [
+        [
+          0,
+          "Không cần chỉnh liều suy thận thường quy"
+        ]
+      ],
+      "hd_dose": "Theo dõi nồng độ tự do",
+      "hepatic_note": "Chống chỉ định suy gan nặng.",
+      "pregnancy_risk": "avoid",
+      "allergy_group": "non_bl",
+      "sources": [
+        "Dược thư QG"
+      ],
+      "verified": false
+    },
+    "ssri": {
+      "inn": "SSRI / SNRI (Sertraline, Fluoxetine, Venlafaxine...)",
+      "group": "antidepressant_serotonergic",
+      "domain": "other",
+      "tags": [
+        "serotonergic",
+        "bleeding_risk"
+      ],
+      "standard_dose": "Theo chỉ định Tâm thần",
+      "renal_bands": [
+        [
+          0,
+          "Tùy hoạt chất cụ thể"
+        ]
+      ],
+      "hd_dose": "Tùy hoạt chất",
+      "hepatic_note": "Giảm liều khi xơ gan Child-Pugh B/C.",
+      "pregnancy_risk": "caution",
+      "allergy_group": "non_bl",
+      "sources": [
+        "Dược thư QG"
+      ],
+      "verified": false
+    }
+  }
+}

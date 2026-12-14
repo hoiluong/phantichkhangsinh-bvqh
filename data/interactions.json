@@ -1,0 +1,381 @@
+{
+  "schema_version": "2.0",
+  "verified": false,
+  "source_note": "Bộ quy tắc tương tác & trùng lặp trọng yếu v2 (Kháng sinh + Tim mạch/ACS/Chống đông + Đái tháo đường). Luôn tra cứu bổ sung trên Lexicomp/Micromedex/Drugs.com.",
+  "pair_rules": [
+    {
+      "id": "INT_VAN_TZP",
+      "severity": "major",
+      "drugs_a": [
+        "van"
+      ],
+      "drugs_b": [
+        "tzp"
+      ],
+      "title": "Vancomycin + Piperacillin-tazobactam: Tăng nguy cơ tổn thương thận cấp (AKI)",
+      "mechanism": "Phối hợp làm tăng tỷ lệ tổn thương thận cấp (hoặc tăng creatinin) gấp 2–3 lần so với Vancomycin + Cefepime/Meropenem.",
+      "recommendation": "Cân nhắc đổi Piperacillin-tazobactam sang Cefepime (hoặc Meropenem nếu nguy cơ ESBL) nếu phù hợp phổ, hoặc theo dõi sát creatinin hàng ngày và TDM Vancomycin.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.1"
+      },
+      "source": "IDSA / ASHP Vancomycin TDM",
+      "verified": false
+    },
+    {
+      "id": "INT_CARB_VALP",
+      "severity": "critical",
+      "drugs_a": [
+        "mem",
+        "etp"
+      ],
+      "drugs_b": [
+        "valp"
+      ],
+      "title": "Carbapenem + Acid valproic: CHỐNG CHỈ ĐỊNH / Tránh phối hợp",
+      "mechanism": "Carbapenem làm giảm nhanh nồng độ Acid valproic huyết thanh 60–100% trong 24–48 giờ, gây nguy cơ tái phát cơn co giật.",
+      "recommendation": "Đổi sang nhóm kháng sinh khác ngoài Carbapenem hoặc phối hợp Bác sĩ Thần kinh bổ sung thuốc chống động kinh thay thế.",
+      "pcne_suggest": {
+        "p": "P1.1",
+        "c": "C1.3",
+        "i": "I3.1"
+      },
+      "source": "FDA / EMA / Dược thư QG",
+      "verified": false
+    },
+    {
+      "id": "INT_LZD_SSRI",
+      "severity": "critical",
+      "drugs_a": [
+        "lzd"
+      ],
+      "drugs_b": [
+        "ssri"
+      ],
+      "title": "Linezolid + Thuốc tăng Serotonin (SSRI/SNRI): Nguy cơ Hội chứng Serotonin",
+      "mechanism": "Linezolid ức chế MAO thuận nghịch không chọn lọc, cộng hưởng làm tăng mạnh serotonin thần kinh trung ương.",
+      "recommendation": "Chuyển sang Vancomycin/Teicoplanin nếu có thể; nếu bắt buộc dùng Linezolid, cần ngừng thuốc tăng serotonin và theo dõi sát.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.1"
+      },
+      "source": "FDA Boxed Warning / Lexicomp",
+      "verified": false
+    },
+    {
+      "id": "INT_ARNI_ACEI",
+      "severity": "critical",
+      "drugs_a": [
+        "arni"
+      ],
+      "drugs_b": [
+        "acei"
+      ],
+      "title": "Sacubitril/Valsartan (ARNI) + ACEi: CHỐNG CHỈ ĐỊNH TUYỆT ĐỐI",
+      "mechanism": "Tăng mạnh nguy cơ phù mạch đe dọa tính mạng do tích lũy bradykinin, tụt huyết áp và suy thận/tăng kali máu.",
+      "recommendation": "Ngừng ACEi và bắt buộc chờ thời gian rửa trôi tối thiểu 36 giờ trước khi khởi trị ARNI.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.5"
+      },
+      "source": "ESC HF Guideline / SmPC",
+      "verified": false
+    },
+    {
+      "id": "INT_CLOP_OME",
+      "severity": "major",
+      "drugs_a": [
+        "clop"
+      ],
+      "drugs_b": [
+        "ppi_ome"
+      ],
+      "title": "Clopidogrel + Omeprazole/Esomeprazole: Giảm hiệu quả kháng kết tập tiểu cầu",
+      "mechanism": "Omeprazole/Esomeprazole ức chế mạnh CYP2C19, làm giảm chuyển hóa Clopidogrel sang dạng có hoạt tính, tăng nguy cơ huyết khối stent/biến cố mạch vành.",
+      "recommendation": "Đổi PPI sang Pantoprazole hoặc Rabeprazole (ít ức chế CYP2C19 hơn) để vẫn bảo vệ dạ dày an toàn.",
+      "pcne_suggest": {
+        "p": "P1.2",
+        "c": "C1.3",
+        "i": "I3.1"
+      },
+      "source": "ESC ACS Guideline / FDA / BYT",
+      "verified": false
+    },
+    {
+      "id": "INT_WARF_BOOST",
+      "severity": "major",
+      "drugs_a": [
+        "warf"
+      ],
+      "drugs_b": [
+        "mtz",
+        "lvx",
+        "azm",
+        "amio"
+      ],
+      "title": "Warfarin (VKA) + Thuốc làm tăng mạnh INR (Metronidazole / FQ / Macrolide / Amiodarone)",
+      "mechanism": "Ức chế chuyển hóa CYP2C9 (Metronidazole, Amiodarone) hoặc giảm hệ vi khuẩn đường ruột tổng hợp vitamin K, làm tăng mạnh INR và nguy cơ xuất huyết nặng.",
+      "recommendation": "Kiểm tra INR sớm sau 3–5 ngày phối hợp; cân nhắc giảm 25–50% liều Warfarin dự phòng khi phối hợp Metronidazole hoặc Amiodarone.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I4.1"
+      },
+      "source": "ESC / Lexicomp / Dược thư QG",
+      "verified": false
+    },
+    {
+      "id": "INT_AMIO_DIGO",
+      "severity": "major",
+      "drugs_a": [
+        "amio"
+      ],
+      "drugs_b": [
+        "digo"
+      ],
+      "title": "Amiodarone + Digoxin: Nguy cơ ngộ độc Digoxin & nhịp chậm",
+      "mechanism": "Amiodarone ức chế P-gp và giảm thanh thải Digoxin, làm tăng nồng độ Digoxin huyết tương 70–100%.",
+      "recommendation": "Giảm 50% liều Digoxin ngay khi khởi trị Amiodarone, theo dõi nhịp tim, điện giải (K+, Mg2+) và nồng độ Digoxin.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.2"
+      },
+      "source": "ESC AF Guideline / Lexicomp",
+      "verified": false
+    },
+    {
+      "id": "INT_TICA_ANTICOAG",
+      "severity": "major",
+      "drugs_a": [
+        "tica"
+      ],
+      "drugs_b": [
+        "apix",
+        "riva",
+        "warf"
+      ],
+      "title": "Ticagrelor + Kháng đông đường uống (DOAC/VKA): Nguy cơ xuất huyết rất cao",
+      "mechanism": "Phối hợp P2Y12i mạnh (Ticagrelor) với kháng đông (đặc biệt trong phác đồ ba thuốc) làm tăng mạnh tỷ lệ xuất huyết nặng so với Clopidogrel.",
+      "recommendation": "Theo ESC AF/ACS, KHÔNG khuyến cáo Ticagrelor trong phác đồ ba thuốc (Triple Therapy) — ưu tiên chuyển P2Y12i sang Clopidogrel 75 mg/ngày kết hợp DOAC liều phù hợp + PPI.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.1"
+      },
+      "source": "ESC ACS 2023 & ESC AF 2024",
+      "verified": false
+    },
+    {
+      "id": "INT_QT_PAIR",
+      "severity": "major",
+      "tag_match": [
+        "qt_prolong",
+        "qt_prolong"
+      ],
+      "title": "Phối hợp ≥ 2 thuốc kéo dài khoảng QT: Nguy cơ Xoắn đỉnh (Torsades de Pointes)",
+      "mechanism": "Cộng hưởng kéo dài tái cực tâm thất (đặc biệt khi QTc > 480–500 ms, hạ K+/Mg2+, nhịp chậm).",
+      "recommendation": "Đo ECG kiểm tra QTc nền và nhắc lại; bù K+ (>4,0) và Mg2+; cân nhắc thay 1 thuốc ít ảnh hưởng QT.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I4.1"
+      },
+      "source": "CredibleMeds / ESC / IDSA",
+      "verified": false
+    },
+    {
+      "id": "INT_NEPHRO_PAIR",
+      "severity": "major",
+      "drugs_a": [
+        "van"
+      ],
+      "drugs_b": [
+        "amk"
+      ],
+      "title": "Vancomycin + Amikacin: Cộng hưởng độc tính thận & thính giác",
+      "mechanism": "Tăng mạnh nguy cơ hoại tử ống thận cấp khi dùng đồng thời hai thuốc độc thận.",
+      "recommendation": "Rút ngắn aminoglycosid 1–3 ngày khi có kháng sinh đồ; theo dõi creatinin hàng ngày và TDM.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I4.1"
+      },
+      "source": "Sanford Guide / ASHP",
+      "verified": false
+    },
+    {
+      "id": "INT_SU_INS",
+      "severity": "major",
+      "drugs_a": [
+        "su"
+      ],
+      "drugs_b": [
+        "ins_b",
+        "ins_r"
+      ],
+      "title": "Sulfonylurea + Insulin: Nguy cơ Hạ đường huyết nặng",
+      "mechanism": "Cộng hưởng kích thích tiết insulin nội sinh không phụ thuộc glucose cùng insulin ngoại sinh, đặc biệt nguy hiểm ở người cao tuổi/CKD/nội viện.",
+      "recommendation": "Cân nhắc ngừng Sulfonylurea khi đã khởi trị phác đồ Insulin nền-nhanh (hoặc giảm liều mạnh và theo dõi ĐH sát).",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I3.5"
+      },
+      "source": "ADA Standards of Care / BYT ĐTĐ",
+      "verified": false
+    },
+    {
+      "id": "INT_RAAS_MRA_K",
+      "severity": "moderate",
+      "tag_match": [
+        "raas_blocker",
+        "potassium_sparing"
+      ],
+      "title": "Ức chế RAAS (ACEi/ARNI) + MRA: Nguy cơ tăng Kali máu",
+      "mechanism": "Phối hợp nền tảng có lợi trong HFrEF nhưng làm giảm thải trừ Kali qua thận (rủi ro cao khi eGFR < 45 hoặc K+ > 5,0).",
+      "recommendation": "Kiểm tra Kali và Creatinin sau 1–2 tuần và định kỳ; điều chỉnh/tạm ngừng MRA nếu K+ > 5,5 mmol/L.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C9.1",
+        "i": "I4.1"
+      },
+      "source": "ESC HF Guideline",
+      "verified": false
+    },
+    {
+      "id": "INT_AMIO_DOAC",
+      "severity": "moderate",
+      "drugs_a": [
+        "amio"
+      ],
+      "drugs_b": [
+        "apix",
+        "riva"
+      ],
+      "title": "Amiodarone + DOAC: Tăng phơi nhiễm thuốc chống đông & nguy cơ xuất huyết",
+      "mechanism": "Amiodarone ức chế P-gp và CYP3A4 mức độ vừa, làm tăng nồng độ Apixaban/Rivaroxaban.",
+      "recommendation": "Đánh giá HAS-BLED, chức năng thận và các yếu tố tăng xuất huyết dùng kèm.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.3",
+        "i": "I4.1"
+      },
+      "source": "EHRA / ESC NOAC Guide",
+      "verified": false
+    },
+    {
+      "id": "INT_TICA_ASA",
+      "severity": "info",
+      "drugs_a": [
+        "tica"
+      ],
+      "drugs_b": [
+        "asa"
+      ],
+      "title": "Ticagrelor + Aspirin: Ràng buộc liều duy trì Aspirin ≤ 100 mg/ngày",
+      "mechanism": "Liều duy trì Aspirin > 100 mg/ngày làm giảm hiệu quả bảo vệ tim mạch của Ticagrelor (nghiên cứu PLATO).",
+      "recommendation": "Xác nhận liều duy trì Aspirin đang kê nằm trong khoảng 75–100 mg/ngày.",
+      "pcne_suggest": {
+        "p": "P1.2",
+        "c": "C3.2",
+        "i": "I3.2"
+      },
+      "source": "ESC ACS Guideline / FDA Boxed Warning",
+      "verified": false
+    }
+  ],
+  "duplication_rules": [
+    {
+      "id": "DUP_ANAEROBE",
+      "severity": "moderate",
+      "drugs_a": [
+        "tzp",
+        "mem",
+        "etp",
+        "amc"
+      ],
+      "drugs_b": [
+        "mtz"
+      ],
+      "title": "Trùng lặp phổ kỵ khí (Metronidazole + Beta-lactam đã phủ kỵ khí)",
+      "mechanism": "TZP, Meropenem, Ertapenem và Amoxicillin-clavulanate đã phủ kỵ khí mạnh; phối hợp thêm Metronidazole thường dư thừa (trừ C. difficile/áp xe amip).",
+      "recommendation": "Xem xét ngừng Metronidazole để giảm độc tính thần kinh và chi phí.",
+      "pcne_suggest": {
+        "p": "P3.1",
+        "c": "C1.4",
+        "i": "I3.5"
+      },
+      "source": "IDSA AMS / QĐ 5631-BYT",
+      "verified": false
+    },
+    {
+      "id": "DUP_INCRETIN",
+      "severity": "moderate",
+      "drugs_a": [
+        "glp1"
+      ],
+      "drugs_b": [
+        "dpp4"
+      ],
+      "title": "Trùng lặp trục Incretin (GLP-1 RA + DPP-4i)",
+      "mechanism": "Hai nhóm tác động trên cùng con đường GLP-1; phối hợp không tăng hiệu quả giảm HbA1c nhưng tăng chi phí và tác dụng phụ tiêu hóa.",
+      "recommendation": "Ngừng DPP-4i khi đã khởi trị GLP-1 RA.",
+      "pcne_suggest": {
+        "p": "P3.1",
+        "c": "C1.4",
+        "i": "I3.5"
+      },
+      "source": "ADA Standards of Care",
+      "verified": false
+    },
+    {
+      "id": "DUP_P2Y12",
+      "severity": "critical",
+      "same_group": "p2y12",
+      "title": "Trùng lặp thuốc ức chế P2Y12 (Clopidogrel + Ticagrelor)",
+      "mechanism": "Dùng đồng thời 2 thuốc ức chế P2Y12 gây nguy cơ xuất huyết nặng không tăng lợi ích.",
+      "recommendation": "Giữ duy nhất 1 thuốc P2Y12 phù hợp theo chỉ định ACS/HBR.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.4",
+        "i": "I3.5"
+      },
+      "source": "ESC ACS Guideline",
+      "verified": false
+    },
+    {
+      "id": "DUP_DOAC",
+      "severity": "critical",
+      "same_group": "doac",
+      "title": "Trùng lặp thuốc chống đông đường uống (≥ 2 DOAC)",
+      "mechanism": "Nguy cơ xuất huyết nặng đe dọa tính mạng.",
+      "recommendation": "Ngừng ngay thuốc trùng lặp, giữ duy nhất 1 hoạt chất đúng liều theo CrCl.",
+      "pcne_suggest": {
+        "p": "P2.1",
+        "c": "C1.4",
+        "i": "I3.5"
+      },
+      "source": "ESC AF Guideline",
+      "verified": false
+    },
+    {
+      "id": "DUP_PPI",
+      "severity": "moderate",
+      "same_group": "ppi",
+      "title": "Trùng lặp thuốc ức chế bơm proton (≥ 2 PPI)",
+      "mechanism": "Kê đồng thời hai thuốc nhóm PPI gây dư thừa điều trị và tăng nguy cơ tác dụng phụ.",
+      "recommendation": "Giữ duy nhất 1 PPI phù hợp (ưu tiên Pantoprazole/Rabeprazole nếu có Clopidogrel).",
+      "pcne_suggest": {
+        "p": "P3.1",
+        "c": "C1.4",
+        "i": "I3.5"
+      },
+      "source": "Dược lâm sàng nội viện",
+      "verified": false
+    }
+  ]
+}

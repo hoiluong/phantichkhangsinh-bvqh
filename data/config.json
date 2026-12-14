@@ -1,0 +1,14 @@
+{
+  "app_name": "Trợ Lý Dược Lâm Sàng — CDSS v3",
+  "app_version": "3.0.0",
+  "kb_updated": "2026-12-14",
+  "governing_body": "BỘ Y TẾ",
+  "hospital_name": "BỆNH VIỆN PHONG - DA LIỄU TRUNG ƯƠNG QUY HÒA",
+  "department_name": "PHÒNG QUẢN LÝ CHẤT LƯỢNG",
+  "unit_subtitle": "ĐƠN VỊ DƯỢC LÂM SÀNG — QUẢN LÝ SỬ DỤNG KHÁNG SINH",
+  "designer_name": "DS. Lương Văn Hội",
+  "default_pharmacist": "DS. Lương Văn Hội",
+  "form_code": "MS: 01/QLCL-DLS",
+  "custom_domain": "https://phantichkhangsinhbvqh.netlify.app",
+  "verified_status": "Khung tri thức tham khảo v3.0 — đối chiếu Dược thư QG, QĐ BYT, ESC, ADA, Sanford Guide & SmPC trước khi quyết định lâm sàng."
+}

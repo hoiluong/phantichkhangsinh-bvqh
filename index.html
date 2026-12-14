@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dược Lâm Sàng CDSS v3 — BV Phong - Da liễu TW Quy Hòa | Phòng QLCL</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0d213f" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Online Update Notification Banner -->
+  <div id="update-banner" class="update-banner hidden no-print">
+    <span id="update-banner-text">Có phiên bản tri thức mới trên máy chủ trực tuyến!</span>
+    <button type="button" class="btn-update-reload" id="btn-reload-now">Tải bản mới ngay</button>
+  </div>
+
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">Rx3</div>
+        <div>
+          <h1 id="hdr-app-title">Trợ Lý Dược Lâm Sàng — CDSS v3</h1>
+          <small id="hdr-org-sub">Bệnh viện Phong - Da liễu Trung ương Quy Hòa · Phòng Quản lý chất lượng · Thiết kế: DS. Lương Văn Hội</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn-top btn-top-accent" id="btn-demo-1" title="ICU CRRT + Sepsis + Đái tháo đường">Ca 1: CRRT+ĐTĐ</button>
+        <button class="btn-top btn-top-accent" id="btn-demo-2" title="ACS + Rung nhĩ + Tương tác Clopidogrel">Ca 2: ACS+AFib</button>
+        <button class="btn-top btn-top-accent" id="btn-demo-3" title="ICU trẻ tăng thanh thải thận ARC">Ca 3: ICU ARC</button>
+        <button class="btn-top btn-top-print" id="btn-quick-sbar" title="Mở Phiếu Hội chẩn SBAR chuẩn A4">🖨 Phiếu SBAR A4</button>
+        <button class="btn-top" id="btn-check-update" title="Kiểm tra và đồng bộ dữ liệu mới nhất từ Netlify">↻ Cập nhật</button>
+        <button class="btn-top" id="btn-backup-json">Sao lưu</button>
+        <button class="btn-top" id="btn-restore-json">Khôi phục</button>
+        <input type="file" id="file-restore" accept="application/json" class="hidden" />
+      </div>
+    </div>
+  </header>
+
+  <div class="disclaimer-banner no-print">
+    <div class="disclaimer-inner">
+      <div>
+        <strong>Lưu ý an toàn y khoa:</strong> Công cụ hỗ trợ tham khảo cho Dược sĩ / Bác sĩ; không nhập họ tên/SĐT/CCCD bệnh nhân; luôn đối chiếu Dược thư QG, QĐ BYT, ESC, ADA, Sanford Guide và SmPC trước khi quyết định lâm sàng.
+      </div>
+      <div class="status-pills">
+        <span id="online-status-pill" class="status-pill status-online">● Online · v3.0.0</span>
+        <span id="domain-pill" class="status-pill status-domain">phantichkhangsinhbvqh.netlify.app</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="wrap no-print">
+    <section id="patient-summary-bar" class="summary-strip"></section>
+    <div id="patient-flags" class="flags-bar"></div>
+
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-btn active" data-target="tab-patient">1. Hồ sơ BN & Thận / CRRT / ARC</button>
+      <button class="nav-btn" data-target="tab-protocols">2. Phác đồ Chuyên khoa (3 nhánh)</button>
+      <button class="nav-btn" data-target="tab-audit">3. Rà soát đơn & Tương tác <span id="badge-audit" class="pill-badge badge-ok">0</span></button>
+      <button class="nav-btn" data-target="tab-pcne">4. Nhật ký PCNE v9.1 <span id="badge-logs" class="pill-badge badge-ok">0</span></button>
+      <button class="nav-btn" data-target="tab-prep">5. Pha truyền IV & Vi sinh</button>
+      <button class="nav-btn nav-btn-sbar" data-target="tab-sbar">6. Phiếu Hội chẩn SBAR (In A4 / PDF)</button>
+    </nav>
+
+    <!-- TAB 1: PATIENT + CRRT / ARC / GLYCEMIC -->
+    <section id="tab-patient" class="tab-panel active">
+      <div class="card">
+        <h2>Thông số sinh lý, lọc máu (IHD/CRRT), ARC & đường huyết</h2>
+        <p class="muted">Mọi phép tính (CrCl, eGFR, ARC, chỉnh liều CRRT, Apixaban ABC, Insulin Basal-Bolus, cảnh báo Sick-Day Rules) đều cập nhật tức thì trên toàn bộ 6 tab và Phiếu Hội chẩn SBAR A4.</p>
+        <div class="grid-4">
+          <div class="field"><label for="pt-age">Tuổi (năm)</label><input type="number" id="pt-age" min="18" max="120" /></div>
+          <div class="field">
+            <label for="pt-sex">Giới tính</label>
+            <select id="pt-sex"><option value="M">Nam</option><option value="F">Nữ</option></select>
+          </div>
+          <div class="field"><label for="pt-wt">Cân nặng thực (kg)</label><input type="number" id="pt-wt" min="20" max="250" step="0.5" /></div>
+          <div class="field"><label for="pt-ht">Chiều cao (cm)</label><input type="number" id="pt-ht" min="100" max="220" /></div>
+
+          <div class="field">
+            <label for="pt-cr">Creatinin huyết thanh</label>
+            <div class="input-group">
+              <input type="number" id="pt-cr" min="10" step="0.1" />
+              <select id="pt-cr-unit" style="width:110px"><option value="umol">µmol/L</option><option value="mg">mg/dL</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="pt-renal-mode">Chế độ thận / Lọc máu</label>
+            <select id="pt-renal-mode">
+              <option value="none">Không lọc máu (tính CrCl / ARC)</option>
+              <option value="hd">Lọc máu chu kỳ (IHD)</option>
+              <option value="crrt">Lọc máu liên tục (CRRT - ICU)</option>
+            </select>
+          </div>
+          <div class="field hidden" id="crrt-eff-wrap">
+            <label for="pt-crrt-eff">Lưu lượng dịch lọc CRRT (mL/kg/h)</label>
+            <input type="number" id="pt-crrt-eff" min="10" max="60" step="5" value="25" />
+          </div>
+          <div class="field"><label for="pt-k">Kali máu K+ (mmol/L)</label><input type="number" id="pt-k" step="0.1" placeholder="VD: 4.5" /></div>
+
+          <div class="field"><label for="pt-glucose">Đường huyết hiện tại (mmol/L)</label><input type="number" id="pt-glucose" step="0.1" placeholder="VD: 10.5" /></div>
+          <div class="field"><label for="pt-hba1c">HbA1c gần nhất (%)</label><input type="number" id="pt-hba1c" step="0.1" placeholder="VD: 8.2" /></div>
+          <div class="field">
+            <label for="pt-child">Chức năng gan (Child-Pugh)</label>
+            <select id="pt-child">
+              <option value="none">Bình thường / Không xơ gan</option>
+              <option value="A">Child-Pugh A</option>
+              <option value="B">Child-Pugh B</option>
+              <option value="C">Child-Pugh C (Mất bù)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pt-allergy">Tiền sử dị ứng Beta-lactam</label>
+            <select id="pt-allergy">
+              <option value="none">Không dị ứng</option>
+              <option value="mild">Nhẹ (phát ban muộn không phản vệ)</option>
+              <option value="severe">Nặng (Phản vệ / Phù mạch / SJS-TEN)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="check-row">
+          <label class="check-pill"><input type="checkbox" id="pt-acute-sick" /> Bệnh cấp tính / Sepsis / Sốc / Nhịn ăn / ICU (Kích hoạt Sick-Day Rules ĐTĐ)</label>
+          <label class="check-pill"><input type="checkbox" id="pt-arc-manual" /> Nghi ngờ ARC thủ công (ICU trẻ / chấn thương / bỏng — tự động bật nếu CrCl ≥ 130)</label>
+          <label class="check-pill"><input type="checkbox" id="pt-preg" /> Phụ nữ có thai</label>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: SPECIALTY PROTOCOLS (3 BRANCHES) -->
+    <section id="tab-protocols" class="tab-panel">
+      <div class="branch-switch">
+        <button class="branch-btn active" data-branch="abx">Nhánh A: Kháng sinh & CRRT / ARC</button>
+        <button class="branch-btn" data-branch="cardio">Nhánh B: Tim mạch · ACS · Chống đông</button>
+        <button class="branch-btn" data-branch="endo">Nhánh C: Đái tháo đường (ADA / BYT)</button>
+      </div>
+
+      <!-- Branch A -->
+      <div id="proto-abx" class="card">
+        <h3>Cấu hình phác đồ Kháng sinh kinh nghiệm (tự động quy đổi CrCl / HD / CRRT / ARC)</h3>
+        <div class="grid-2">
+          <div class="field">
+            <label for="abx-syndrome">Hội chứng nhiễm khuẩn</label>
+            <select id="abx-syndrome">
+              <option value="cap">Viêm phổi cộng đồng (CAP)</option>
+              <option value="hap">Viêm phổi bệnh viện / thở máy (HAP/VAP)</option>
+              <option value="uti">Nhiễm khuẩn tiết niệu phức tạp / Viêm thận bể thận</option>
+              <option value="iai">Nhiễm khuẩn ổ bụng (IAI)</option>
+              <option value="sepsis">Nhiễm khuẩn huyết / Sốc nhiễm khuẩn chưa rõ ổ</option>
+            </select>
+          </div>
+          <div id="cap-options" class="field">
+            <label for="cap-sev">Mức độ CAP</label>
+            <select id="cap-sev">
+              <option value="out">Ngoại trú</option>
+              <option value="ward" selected>Nội trú không ICU</option>
+              <option value="icu">Nặng / ICU</option>
+            </select>
+          </div>
+        </div>
+        <div class="check-row">
+          <label class="check-pill"><input type="checkbox" id="cap-comorb" /> Bệnh nền (CAP ngoại trú)</label>
+          <label class="check-pill"><input type="checkbox" id="rf-mrsa" /> Nguy cơ MRSA</label>
+          <label class="check-pill"><input type="checkbox" id="rf-pseudo" /> Nguy cơ Pseudomonas</label>
+          <label class="check-pill"><input type="checkbox" id="rf-esbl" /> Nguy cơ ESBL</label>
+          <label class="check-pill"><input type="checkbox" id="rf-shock" /> Sốc nhiễm khuẩn / nguy kịch</label>
+        </div>
+      </div>
+
+      <!-- Branch B -->
+      <div id="proto-cardio" class="card hidden">
+        <h3>Cấu hình phác đồ Tim mạch, Hội chứng vành cấp (ACS) & Chống đông</h3>
+        <div class="field" style="max-width:440px;margin-bottom:10px;">
+          <label for="cardio-mode">Chuyên đề Tim mạch</label>
+          <select id="cardio-mode">
+            <option value="acs">Hội chứng vành cấp (ACS) & Phối hợp Chống đông – Kháng kết tập tiểu cầu</option>
+            <option value="hf">Suy tim (HFrEF / HFmrEF / HFpEF — 4 trụ cột ESC)</option>
+            <option value="af">Rung nhĩ (AFib — CHA₂DS₂-VA & HAS-BLED)</option>
+          </select>
+        </div>
+
+        <div id="cardio-acs-opts" class="field" style="max-width:520px;">
+          <label for="acs-type">Tình huống lâm sàng ACS / Chống huyết khối</label>
+          <select id="acs-type">
+            <option value="acs_std">ACS chuẩn can thiệp PCI (DAPT 12 tháng: Aspirin + Ticagrelor + Statin + PPI)</option>
+            <option value="acs_af">ACS kèm Rung nhĩ cần Kháng đông (Triple ngắn hạn → Dual: DOAC + Clopidogrel)</option>
+            <option value="acs_hbr">ACS Nguy cơ Xuất huyết cao — HBR (Rút ngắn DAPT 1–3 tháng, ưu tiên Clopidogrel)</option>
+          </select>
+        </div>
+
+        <div id="cardio-hf-opts" class="field hidden" style="max-width:340px;">
+          <label for="hf-ef">Phân loại phân suất tống máu (LVEF)</label>
+          <select id="hf-ef">
+            <option value="HFrEF">HFrEF (LVEF ≤ 40%)</option>
+            <option value="HFmrEF">HFmrEF (LVEF 41–49%)</option>
+            <option value="HFpEF">HFpEF (LVEF ≥ 50%)</option>
+          </select>
+        </div>
+
+        <div id="cardio-af-opts" class="hidden">
+          <p class="muted"><strong>CHA₂DS₂-VA</strong> (Tuổi tự động tính từ Hồ sơ BN):</p>
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="af-c" /> Suy tim (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="af-h" checked /> Tăng huyết áp (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="af-d" /> Đái tháo đường (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="af-s" /> Đột quỵ / TIA (+2)</label>
+            <label class="check-pill"><input type="checkbox" id="af-v" /> Bệnh mạch máu (+1)</label>
+          </div>
+          <p class="muted" style="margin-top:10px;"><strong>HAS-BLED</strong> (Tuổi > 65 tự động tính):</p>
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="hb-h" /> HA chưa kiểm soát (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="hb-a" /> Suy thận/gan (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="hb-s" /> Đột quỵ (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="hb-b" /> Tiền sử chảy máu (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="hb-l" /> INR dao động (+1)</label>
+            <label class="check-pill"><input type="checkbox" id="hb-d" /> Thuốc chống tiểu cầu/NSAID/Rượu (+1)</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Branch C: Diabetes -->
+      <div id="proto-endo" class="card hidden">
+        <h3>Cấu hình phác đồ Đái tháo đường típ 2 & Kiểm soát đường huyết nội viện (ADA / BYT)</h3>
+        <div class="field" style="max-width:420px;margin-bottom:10px;">
+          <label for="endo-setting">Bối cảnh điều trị</label>
+          <select id="endo-setting">
+            <option value="outpatient">Ngoại trú — Đái tháo đường típ 2 đa bệnh lý</option>
+            <option value="inpatient">Nội viện / Cấp cứu / ICU — Phác đồ Insulin & Sick-Day Rules</option>
+          </select>
+        </div>
+
+        <div id="endo-out-opts">
+          <p class="muted">Chọn yếu tố bệnh đồng mắc / mục tiêu ưu tiên:</p>
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="dm-ascvd" checked /> Bệnh tim mạch xơ vữa (ASCVD / Nguy cơ TM cao)</label>
+            <label class="check-pill"><input type="checkbox" id="dm-hf" /> Suy tim (HF)</label>
+            <label class="check-pill"><input type="checkbox" id="dm-ckd" checked /> Bệnh thận mạn (CKD / Albumin niệu)</label>
+            <label class="check-pill"><input type="checkbox" id="dm-obese" /> Béo phì / Cần giảm cân mạnh</label>
+            <label class="check-pill"><input type="checkbox" id="dm-hypo" /> Cao tuổi / Nguy cơ hạ đường huyết cao</label>
+          </div>
+        </div>
+
+        <div id="endo-in-opts" class="hidden">
+          <div class="check-row">
+            <label class="check-pill"><input type="checkbox" id="endo-icu" /> Đang ICU / Huyết động không ổn định / Nhịn ăn hoàn toàn (ưu tiên bơm tiêm điện Insulin TM)</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="proto-output"></div>
+    </section>
+
+    <!-- TAB 3: AUDIT & INTERACTIONS -->
+    <section id="tab-audit" class="tab-panel">
+      <div class="audit-layout">
+        <div class="card">
+          <h3>Danh mục 41 thuốc</h3>
+          <div class="domain-filters">
+            <button type="button" class="domain-filter-btn active" data-domain="all">Tất cả</button>
+            <button type="button" class="domain-filter-btn" data-domain="abx">Kháng sinh</button>
+            <button type="button" class="domain-filter-btn" data-domain="cardio">TM / ACS</button>
+            <button type="button" class="domain-filter-btn" data-domain="endo">ĐTĐ</button>
+            <button type="button" class="domain-filter-btn" data-domain="other">PPI / Khác</button>
+          </div>
+          <input type="text" id="rx-search" placeholder="Tìm nhanh (VD: Meropenem, Clopidogrel, Metformin)..." />
+          <div id="rx-catalog" class="drug-catalog"></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-head">
+              <h3>Đơn thuốc đang rà soát (tự chỉnh CrCl / HD / CRRT / ARC)</h3>
+              <div class="btn-group">
+                <button class="btn-primary btn-sm" id="btn-audit-to-sbar">🖨 Lập Phiếu SBAR A4 cho toàn đơn</button>
+                <button class="btn-outline btn-sm" id="btn-clear-rx">Xóa sạch đơn</button>
+              </div>
+            </div>
+            <div id="rx-active-list"></div>
+          </div>
+          <div class="card">
+            <h3>Kết quả Rà soát Tự động (Tương tác · Trùng lặp · ACS/PPI · ĐTĐ · CRRT/ARC)</h3>
+            <div id="audit-alerts"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PCNE v9.1 LOG -->
+    <section id="tab-pcne" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Ghi nhận Can thiệp Dược lâm sàng (Chuẩn PCNE v9.1)</h2>
+          <div class="btn-group">
+            <button class="btn-outline btn-sm" id="btn-pcne-form-to-sbar">🖨 Đưa biểu mẫu sang Phiếu SBAR A4</button>
+            <button class="btn-outline btn-sm" id="btn-export-csv">Xuất Excel / CSV (UTF-8)</button>
+          </div>
+        </div>
+        <form id="pcne-form">
+          <div class="grid-3">
+            <div class="field"><label for="log-ward">Khoa / Phòng</label><input type="text" id="log-ward" placeholder="VD: Khoa Da liễu / Nội / ICU" /></div>
+            <div class="field"><label for="log-case">Mã ca ẩn danh (KHÔNG nhập tên BN)</label><input type="text" id="log-case" placeholder="VD: BVQH-2026-042" /></div>
+            <div class="field"><label for="log-drugs">Thuốc liên quan</label><input type="text" id="log-drugs" placeholder="VD: Clopidogrel + Omeprazole" /></div>
+          </div>
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="field"><label for="log-p">Vấn đề (Problem - P)</label><select id="log-p"></select></div>
+            <div class="field"><label for="log-c">Nguyên nhân (Cause - C)</label><select id="log-c"></select></div>
+            <div class="field"><label for="log-i">Can thiệp (Intervention - I)</label><select id="log-i"></select></div>
+          </div>
+          <div class="grid-2" style="margin-top:10px;">
+            <div class="field"><label for="log-a">Mức độ chấp nhận (Acceptance - A)</label><select id="log-a"></select></div>
+            <div class="field"><label for="log-o">Kết cục (Outcome - O)</label><select id="log-o"></select></div>
+          </div>
+          <div class="field" style="margin-top:10px;">
+            <label for="log-note">Nội dung trao đổi lâm sàng (khuyến nghị mẫu SBAR)</label>
+            <textarea id="log-note" rows="3" placeholder="S (Tình huống) - B (Bối cảnh) - A (Đánh giá) - R (Đề xuất)..."></textarea>
+          </div>
+          <div style="margin-top:10px;"><button type="submit" class="btn-primary">Lưu vào Nhật ký PCNE</button></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Danh sách & Thống kê tỷ lệ chấp nhận</h3>
+        <div id="pcne-kpi" class="kpi-row"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Thời gian / Khoa</th><th>Thuốc</th><th>Mã P · C · I</th><th>Chấp nhận (A)</th><th>Nội dung SBAR</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody id="pcne-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: IV PREP + ANTIBIOGRAM -->
+    <section id="tab-prep" class="tab-panel">
+      <div class="card">
+        <h2>Hướng dẫn Pha truyền IV & Bơm tiêm điện ICU (Kháng sinh · UFH · Insulin)</h2>
+        <p id="prep-subtitle" class="muted"></p>
+        <div id="prep-cards" class="prep-grid"></div>
+      </div>
+
+      <div class="card">
+        <h3>Cấu hình Kháng sinh đồ Cơ sở (Local Antibiogram)</h3>
+        <p class="muted">Nhập số liệu vi sinh thực tế tại Bệnh viện Phong - Da liễu Trung ương Quy Hòa để hệ thống cảnh báo khi độ nhạy kinh nghiệm dưới ngưỡng an toàn (VD: Ceftriaxone &lt; 80%).</p>
+        <form id="abg-form">
+          <div class="grid-3">
+            <div class="field"><label for="abg-hosp">Tên Khoa / Bệnh viện</label><input type="text" id="abg-hosp" /></div>
+            <div class="field"><label for="abg-quarter">Kỳ cập nhật</label><input type="text" id="abg-quarter" placeholder="VD: Q4/2026" /></div>
+            <div class="field"><label for="abg-cro-s">Enterobacterales nhạy Ceftriaxone (%)</label><input type="number" id="abg-cro-s" min="0" max="100" placeholder="VD: 68" /></div>
+            <div class="field"><label for="abg-mrsa">Tỷ lệ MRSA trong S. aureus (%)</label><input type="number" id="abg-mrsa" min="0" max="100" placeholder="VD: 55" /></div>
+            <div class="field"><label for="abg-tzp-s">P. aeruginosa nhạy TZP (%)</label><input type="number" id="abg-tzp-s" min="0" max="100" placeholder="VD: 76" /></div>
+          </div>
+          <div style="margin-top:10px;"><button type="submit" class="btn-primary">Lưu Kháng sinh đồ Cơ sở</button></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 6: SBAR CONSULTATION FORM A4 / PDF -->
+    <section id="tab-sbar" class="tab-panel">
+      <div class="card sbar-toolbar-card">
+        <div class="card-head">
+          <div>
+            <h2>Phiếu Hội chẩn / Tư vấn Dược lâm sàng SBAR (Chuẩn in khổ A4 & Xuất PDF)</h2>
+            <p class="muted">Tự động kéo thông số sinh lý (Tab 1), bảng chỉnh liều thuốc (Tab 3) và cảnh báo trọng yếu. Bấm <strong>In / Lưu PDF khổ A4</strong> → chọn máy in hoặc <em>Lưu dưới dạng PDF (Save as PDF)</em>.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-outline btn-sm" id="btn-sbar-autofill">⚡ Tự động tổng hợp từ Tab 1 & Tab 3</button>
+            <button type="button" class="btn-outline btn-sm" id="btn-sbar-save-pcne">💾 Lưu vào Nhật ký PCNE</button>
+            <button type="button" class="btn-primary" id="btn-print-sbar">🖨 In / Xuất PDF khổ A4</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-top:10px;">
+          <div class="field"><label for="sbar-form-no">Số phiếu hội chẩn</label><input type="text" id="sbar-form-no" placeholder="VD: 01/2026/DLS" /></div>
+          <div class="field"><label for="sbar-date">Ngày giờ lập phiếu</label><input type="text" id="sbar-date" placeholder="VD: 14/12/2026 10:30" /></div>
+          <div class="field"><label for="sbar-ward">Khoa lâm sàng</label><input type="text" id="sbar-ward" placeholder="VD: Khoa Hồi sức / Da liễu / Ngoại" /></div>
+          <div class="field"><label for="sbar-bed">Buồng / Giường</label><input type="text" id="sbar-bed" placeholder="VD: P.204 - Giường 03" /></div>
+
+          <div class="field"><label for="sbar-case">Mã ca / HSBA (Ẩn danh an toàn)</label><input type="text" id="sbar-case" placeholder="VD: BVQH-2026-018" /></div>
+          <div class="field"><label for="sbar-urgency">Mức độ khẩn</label>
+            <select id="sbar-urgency">
+              <option value="Khẩn (Cần trao đổi ngay)">Khẩn (Cần trao đổi ngay)</option>
+              <option value="Ưu tiên (trong 4 giờ)">Ưu tiên (trong 4 giờ)</option>
+              <option value="Thường quy (trong 24 giờ)">Thường quy (trong 24 giờ)</option>
+            </select>
+          </div>
+          <div class="field"><label for="sbar-pharmacist">Dược sĩ lâm sàng thực hiện</label><input type="text" id="sbar-pharmacist" /></div>
+          <div class="field"><label for="sbar-doctor">Bác sĩ điều trị / Tiếp nhận</label><input type="text" id="sbar-doctor" placeholder="VD: BS. Nguyễn Văn ..." /></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="field"><label for="sbar-dx">Chẩn đoán chính / Lý do hội chẩn</label><input type="text" id="sbar-dx" placeholder="VD: Nhiễm khuẩn mô mềm / Viêm phổi bệnh viện / Tăng huyết áp - ĐTĐ..." /></div>
+          <div class="field"><label for="sbar-drugs">Thuốc trọng tâm liên quan</label><input type="text" id="sbar-drugs" placeholder="Tự kéo từ đơn thuốc hoặc cảnh báo..." /></div>
+        </div>
+
+        <div class="grid-4" style="margin-top:10px;">
+          <div class="field"><label for="sbar-p">Mã PCNE — Vấn đề (P)</label><select id="sbar-p"></select></div>
+          <div class="field"><label for="sbar-c">Mã PCNE — Nguyên nhân (C)</label><select id="sbar-c"></select></div>
+          <div class="field"><label for="sbar-i">Mã PCNE — Can thiệp (I)</label><select id="sbar-i"></select></div>
+          <div class="field"><label for="sbar-a">Trạng thái chấp nhận (A)</label><select id="sbar-a"></select></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="field">
+            <label for="sbar-s">S — Situation (Tình huống phát hiện)</label>
+            <textarea id="sbar-s" rows="3" placeholder="Nêu ngắn gọn vấn đề liên quan đến thuốc (DRP) hoặc yêu cầu tối ưu hóa kháng sinh..."></textarea>
+          </div>
+          <div class="field">
+            <label for="sbar-b">B — Background (Bối cảnh lâm sàng & Cận lâm sàng)</label>
+            <textarea id="sbar-b" rows="3" placeholder="Tóm tắt diễn tiến bệnh, chức năng thận/gan, kết quả cấy vi sinh/kháng sinh đồ..."></textarea>
+          </div>
+          <div class="field">
+            <label for="sbar-a-text">A — Assessment (Đánh giá Dược lâm sàng & Cơ chế PK/PD)</label>
+            <textarea id="sbar-a-text" rows="3" placeholder="Phân tích tương tác, hiệu chỉnh liều theo CrCl/CRRT/ARC, bằng chứng hướng dẫn BYT/ESC/ADA/Sanford..."></textarea>
+          </div>
+          <div class="field">
+            <label for="sbar-r">R — Recommendation (Đề xuất can thiệp cụ thể)</label>
+            <textarea id="sbar-r" rows="3" placeholder="Khuyến nghị đổi thuốc/chỉnh liều/thời gian truyền cụ thể để Bác sĩ xem xét..."></textarea>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <label for="sbar-mon">Kế hoạch theo dõi lâm sàng & Cận lâm sàng (TDM / Xét nghiệm)</label>
+          <input type="text" id="sbar-mon" />
+        </div>
+
+        <div class="check-row" style="margin-top:10px;">
+          <label class="check-pill"><input type="checkbox" id="sbar-inc-rx" checked /> Kèm bảng Danh mục thuốc & Liều hiệu chỉnh (Tab 3) trên phiếu A4</label>
+          <label class="check-pill"><input type="checkbox" id="sbar-inc-alerts" checked /> Kèm hộp Tóm tắt Cảnh báo tự động (Tab 3) trên phiếu A4</label>
+        </div>
+      </div>
+
+      <div class="sbar-preview-shell">
+        <div class="sbar-preview-label">Xem trước bản in khổ A4 (210 × 297 mm) — Đúng chuẩn khi bấm In / Lưu PDF:</div>
+        <div id="sbar-a4-preview-host"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer no-print">
+    <div>
+      <strong>Bệnh viện Phong - Da liễu Trung ương Quy Hòa</strong> · Phòng Quản lý chất lượng · Thiết kế & vận hành: <strong>DS. Lương Văn Hội</strong>
+    </div>
+    <div>
+      Phiên bản <span id="ftr-version">v3.0.0</span> · Cập nhật tri thức: <span id="ftr-updated">2026-12-14</span> · Tên miền: <span id="ftr-domain">phantichkhangsinhbvqh.netlify.app</span> · Dữ liệu BN lưu cục bộ trên máy người dùng
+    </div>
+  </footer>
+
+  <!-- Dedicated Print-Only Container (Only this renders during window.print() -> A4 PDF) -->
+  <div id="print-a4-root" class="print-only"></div>
+
+  <div id="toast" class="no-print"></div>
+
+  <script src="data/fallback-bundle.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>

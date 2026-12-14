@@ -1,0 +1,9 @@
+{
+  "version": "3.0.0",
+  "kb_updated": "2026-12-14",
+  "hospital": "Bệnh viện Phong - Da liễu Trung ương Quy Hòa",
+  "department": "Phòng Quản lý chất lượng",
+  "author": "DS. Lương Văn Hội",
+  "domain": "https://phantichkhangsinhbvqh.netlify.app",
+  "changelog": "Bản v3.0.0: Tích hợp Phiếu Hội chẩn Dược lâm sàng SBAR chuẩn in/PDF khổ A4, đồng bộ trực tiếp từ Tab 3 & Tab 4, cấu hình BV Phong - Da liễu TW Quy Hòa & Phòng QLCL, chế độ Online-First cập nhật tức thì trên Netlify."
+}
