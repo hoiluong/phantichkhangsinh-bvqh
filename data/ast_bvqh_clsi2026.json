@@ -1,0 +1,1910 @@
+{
+  "meta": {
+    "standard": "CLSI M100 Phiên bản 36 (2026) + Quy trình Kháng sinh đồ BV Phong - Da liễu TW Quy Hòa (2025–2026)",
+    "hospital": "Bệnh viện Phong - Da liễu Trung ương Quy Hòa",
+    "auto_system": "BD Phoenix (v2.90.0.0 / V7.51A)",
+    "updated": "2026-12-14",
+    "reference_study": "Rymbai M, Borah VV. Int J Basic Clin Pharmacol. 2026;15(5):1002-1009 (CLSI M100 36th Ed, 2026)"
+  },
+  "clsi_2026_paeruginosa_changes": [
+    {
+      "agent": "Piperacillin/tazobactam",
+      "prior": "S ≤16 | I 32–64 | R ≥128",
+      "clsi2026": "S ≤16 | I 32 | R ≥64 µg/mL",
+      "impact": "Hạ ngưỡng Kháng (R) từ ≥128 xuống ≥64 µg/mL; ưu tiên truyền kéo dài 3–4 giờ."
+    },
+    {
+      "agent": "Ciprofloxacin",
+      "prior": "S ≤1 | I 2 | R ≥4",
+      "clsi2026": "S ≤0.5 | I 1 | R ≥2 µg/mL (Đĩa: S ≥25, I 19–24, R ≤18 mm)",
+      "impact": "Siết chặt điểm gãy MIC giảm 1 bậc pha loãng; cân nhắc liều cao 400 mg IV q8h khi điều trị P. aeruginosa."
+    },
+    {
+      "agent": "Levofloxacin",
+      "prior": "S ≤2 | I 4 | R ≥8",
+      "clsi2026": "S ≤1 | I 2 | R ≥4 µg/mL (Đĩa: S ≥22, I 15–21, R ≤14 mm)",
+      "impact": "Siết chặt điểm gãy MIC giảm 1 bậc pha loãng; dùng liều 750 mg/ngày nếu còn nhạy."
+    },
+    {
+      "agent": "Amikacin",
+      "prior": "Báo cáo mọi bệnh phẩm (S ≤16)",
+      "clsi2026": "S ≤16 | I 32 | R ≥64 µg/mL — CHỈ BÁO CÁO MẪU NƯỚC TIỂU",
+      "impact": "Không báo cáo / không khuyến cáo cho nhiễm khuẩn hô hấp, máu, da mô mềm do PK/PD ngoài đường tiết niệu không đạt đích."
+    },
+    {
+      "agent": "Gentamicin",
+      "prior": "S ≤4 | I 8 | R ≥16",
+      "clsi2026": "ĐÃ XÓA ĐIỂM GÃY (Không phiên giải)",
+      "impact": "Không dùng đơn trị hoặc phiên giải Gentamicin cho P. aeruginosa theo CLSI M100 Ed.36."
+    },
+    {
+      "agent": "Colistin",
+      "prior": "S ≤2 | R ≥4",
+      "clsi2026": "KHÔNG CÒN PHÂN LOẠI NHẠY (S) — Chỉ có I ≤2 | R ≥4 µg/mL",
+      "impact": "Chuyển toàn bộ MIC ≤2 từ S sang Trung gian (I); KHÔNG tin cậy MIC từ máy tự động (VITEK-2/BD Phoenix) hay khoanh giấy — cần vi pha loãng canh thang chuẩn."
+    },
+    {
+      "agent": "Ceftazidime / Cefepime",
+      "prior": "S ≤8 | I 16 | R ≥32",
+      "clsi2026": "S ≤8 | I 16 | R ≥32 µg/mL (Giữ nguyên)",
+      "impact": "Giữ nguyên điểm gãy số; lưu ý tối ưu truyền kéo dài nếu MIC cận ngưỡng (4–8 µg/mL) hoặc có ARC."
+    },
+    {
+      "agent": "Imipenem / Meropenem",
+      "prior": "S ≤2 | I 4 | R ≥8",
+      "clsi2026": "S ≤2 | I 4 | R ≥8 µg/mL (Giữ nguyên)",
+      "impact": "Giữ nguyên điểm gãy số; lưu ý Meropenem truyền kéo dài 3 giờ trong nhiễm khuẩn nặng/ICU."
+    }
+  ],
+  "phoenix_panels": {
+    "nmic_504": {
+      "id": "nmic_504",
+      "name": "BD Phoenix Gram âm — Panel NMIC/ID-504 (18 kháng sinh)",
+      "gram": "Gram âm",
+      "organisms": [
+        {
+          "id": "paeruginosa",
+          "name": "Pseudomonas aeruginosa (Áp dụng CLSI M100 Ed.36 - 2026)"
+        },
+        {
+          "id": "enterobacterales",
+          "name": "Họ Vi khuẩn đường ruột (Enterobacterales: E. coli, Klebsiella, Proteus...)"
+        },
+        {
+          "id": "acinetobacter",
+          "name": "Acinetobacter spp (A. baumannii...)"
+        }
+      ],
+      "drugs": [
+        {
+          "code": "AN",
+          "name": "Amikacin",
+          "rxKey": "amk",
+          "range": "4 – 32",
+          "magCat": "aminoglycoside",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 16,
+              "iMax": 32,
+              "rMin": 64,
+              "urineOnly": true,
+              "note": "CLSI 2026: CHỈ báo cáo cho mẫu nước tiểu."
+            },
+            "enterobacterales": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16,
+              "note": "CLSI mới hạ điểm gãy Enterobacterales (S ≤4, I 8, R ≥16; phiếu cũ S ≤16)."
+            },
+            "acinetobacter": {
+              "sMax": 16,
+              "iMax": 32,
+              "rMin": 64
+            }
+          }
+        },
+        {
+          "code": "GM",
+          "name": "Gentamicin",
+          "rxKey": "gen",
+          "range": "1 – 8",
+          "magCat": "aminoglycoside",
+          "bp": {
+            "paeruginosa": {
+              "removed2026": true,
+              "note": "CLSI M100 Ed.36 (2026) ĐÃ BỎ điểm gãy Gentamicin cho P. aeruginosa."
+            },
+            "enterobacterales": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8,
+              "note": "CLSI mới: S ≤2, I 4, R ≥8 µg/mL."
+            },
+            "acinetobacter": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "ETP",
+          "name": "Ertapenem",
+          "rxKey": "ert",
+          "range": "0.25 – 4",
+          "magCat": "carbapenem",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "P. aeruginosa kháng tự nhiên Ertapenem (không có hoạt tính)."
+            },
+            "enterobacterales": {
+              "sMax": 0.5,
+              "iMax": 1,
+              "rMin": 2
+            },
+            "acinetobacter": {
+              "intrinsicR": true,
+              "note": "Acinetobacter spp kháng tự nhiên Ertapenem."
+            }
+          }
+        },
+        {
+          "code": "IPM",
+          "name": "Imipenem",
+          "rxKey": "ipm",
+          "range": "0.25 – 8",
+          "magCat": "carbapenem",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8
+            },
+            "enterobacterales": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "acinetobacter": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8
+            }
+          }
+        },
+        {
+          "code": "MEM",
+          "name": "Meropenem",
+          "rxKey": "mem",
+          "range": "0.125 – 8",
+          "magCat": "carbapenem",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8
+            },
+            "enterobacterales": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "acinetobacter": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8
+            }
+          }
+        },
+        {
+          "code": "CZ",
+          "name": "Cefazolin",
+          "rxKey": "cfz",
+          "range": "1 – 16",
+          "magCat": "ceph1",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            },
+            "enterobacterales": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8,
+              "urineSMax": 16,
+              "note": "Toàn thân S ≤2; NT tiểu không biến chứng (E. coli/K. pneumoniae/P. mirabilis) S ≤16."
+            },
+            "acinetobacter": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            }
+          }
+        },
+        {
+          "code": "CAZ",
+          "name": "Ceftazidime",
+          "rxKey": "caz",
+          "range": "0.5 – 16",
+          "magCat": "ceph_anti_p",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "enterobacterales": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "acinetobacter": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            }
+          }
+        },
+        {
+          "code": "CZA",
+          "name": "Ceftazidime-Avibactam",
+          "rxKey": "cza",
+          "range": "0.25/4 – 16/4",
+          "magCat": "novel_blbli",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 8,
+              "iMax": null,
+              "rMin": 16,
+              "note": "Kháng sinh dự trữ (nhóm Reserve); cần hội chẩn quản lý KS."
+            },
+            "enterobacterales": {
+              "sMax": 8,
+              "iMax": null,
+              "rMin": 16,
+              "note": "Hiệu quả trên KPC/OXA-48; không tác dụng trên MBL (NDM/VIM/IMP) nếu dùng đơn độc."
+            },
+            "acinetobacter": {
+              "noBp": true,
+              "note": "Không có điểm gãy CLSI cho Acinetobacter spp."
+            }
+          }
+        },
+        {
+          "code": "CRO",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "range": "0.5 – 4",
+          "magCat": "ceph3",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "P. aeruginosa kháng tự nhiên Ceftriaxone."
+            },
+            "enterobacterales": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "acinetobacter": {
+              "sMax": 8,
+              "iMax": 32,
+              "rMin": 64
+            }
+          }
+        },
+        {
+          "code": "FEP",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "range": "0.5 – 16",
+          "magCat": "ceph_anti_p",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "enterobacterales": {
+              "sMax": 2,
+              "sddMax": 8,
+              "rMin": 16,
+              "note": "MIC 4–8 µg/mL là SDD (Nhạy phụ thuộc liều — dùng 2g IV q8h truyền kéo dài)."
+            },
+            "acinetobacter": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            }
+          }
+        },
+        {
+          "code": "AM",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "range": "2 – 16",
+          "magCat": "pen",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            },
+            "enterobacterales": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "acinetobacter": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            }
+          }
+        },
+        {
+          "code": "SAM",
+          "name": "Ampicillin-Sulbactam",
+          "rxKey": "sam",
+          "range": "1/0.5 – 16/8",
+          "magCat": "blbli",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            },
+            "enterobacterales": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "acinetobacter": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32,
+              "note": "Sulbactam có hoạt tính nội tại trên Acinetobacter; nhiễm nặng dùng liều cao 9–12g Sulbactam/ngày."
+            }
+          }
+        },
+        {
+          "code": "TZP",
+          "name": "Piperacillin-Tazobactam",
+          "rxKey": "tzp",
+          "range": "2/4 – 64/4",
+          "magCat": "pen_anti_p",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 16,
+              "iMax": 32,
+              "rMin": 64,
+              "note": "CLSI 2026: R hạ từ ≥128 xuống ≥64 µg/mL."
+            },
+            "enterobacterales": {
+              "sMax": 8,
+              "sddMax": 16,
+              "rMin": 32,
+              "note": "CLSI mới: S ≤8, SDD 16, R ≥32 µg/mL."
+            },
+            "acinetobacter": {
+              "sMax": 16,
+              "iMax": 64,
+              "rMin": 128
+            }
+          }
+        },
+        {
+          "code": "CL",
+          "name": "Colistin",
+          "rxKey": "col",
+          "range": "0.5 – 4",
+          "magCat": "polymyxin",
+          "bp": {
+            "paeruginosa": {
+              "noS": true,
+              "iMax": 2,
+              "rMin": 4,
+              "bmdWarn": true,
+              "note": "CLSI 2026: BỎ phân loại Nhạy (S) — MIC ≤2 là Trung gian (I); máy tự động không tin cậy, cần vi pha loãng canh thang."
+            },
+            "enterobacterales": {
+              "noS": true,
+              "iMax": 2,
+              "rMin": 4,
+              "bmdWarn": true,
+              "note": "CLSI bỏ phân loại S (chỉ I ≤2 / R ≥4); cần xác nhận bằng vi pha loãng canh thang."
+            },
+            "acinetobacter": {
+              "noS": true,
+              "iMax": 2,
+              "rMin": 4,
+              "bmdWarn": true,
+              "note": "CLSI bỏ phân loại S (chỉ I ≤2 / R ≥4); cần xác nhận bằng vi pha loãng canh thang."
+            }
+          }
+        },
+        {
+          "code": "SXT",
+          "name": "Trimethoprim-Sulfamethoxazole",
+          "rxKey": "sxt",
+          "range": "0.5/9.5 – 4/76",
+          "magCat": "folate",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "P. aeruginosa kháng tự nhiên SXT."
+            },
+            "enterobacterales": {
+              "sMax": 2,
+              "iMax": null,
+              "rMin": 4
+            },
+            "acinetobacter": {
+              "sMax": 2,
+              "iMax": null,
+              "rMin": 4
+            }
+          }
+        },
+        {
+          "code": "CIP",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "range": "0.0625 – 2",
+          "magCat": "fq",
+          "bp": {
+            "paeruginosa": {
+              "sMax": 0.5,
+              "iMax": 1,
+              "rMin": 2,
+              "note": "CLSI 2026 hạ điểm gãy xuống S ≤0.5, I 1, R ≥2 µg/mL."
+            },
+            "enterobacterales": {
+              "sMax": 0.25,
+              "iMax": 0.5,
+              "rMin": 1
+            },
+            "acinetobacter": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            }
+          }
+        },
+        {
+          "code": "MI",
+          "name": "Minocycline",
+          "rxKey": "min",
+          "range": "1 – 8",
+          "magCat": "tet",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "Kháng tự nhiên."
+            },
+            "enterobacterales": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "acinetobacter": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16,
+              "note": "Lựa chọn hữu ích trong phác đồ phối hợp CRAB."
+            }
+          }
+        },
+        {
+          "code": "TGC",
+          "name": "Tigecycline",
+          "rxKey": "tgc",
+          "range": "0.5 – 4",
+          "magCat": "glycylcycline",
+          "bp": {
+            "paeruginosa": {
+              "intrinsicR": true,
+              "note": "P. aeruginosa kháng tự nhiên Tigecycline."
+            },
+            "enterobacterales": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8,
+              "note": "Ngưỡng FDA tham khảo (CLSI không ban hành); không dùng đơn trị nhiễm khuẩn huyết/tiết niệu."
+            },
+            "acinetobacter": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8,
+              "note": "Tham khảo FDA; không có điểm gãy CLSI."
+            }
+          }
+        }
+      ]
+    },
+    "pmic_95": {
+      "id": "pmic_95",
+      "name": "BD Phoenix Gram dương — Panel PMIC/ID-95 (21 kháng sinh + iMLSb)",
+      "gram": "Gram dương",
+      "organisms": [
+        {
+          "id": "staph_aureus",
+          "name": "Staphylococcus aureus"
+        },
+        {
+          "id": "staph_cons",
+          "name": "Staphylococcus không sinh coagulase (CoNS)"
+        },
+        {
+          "id": "enterococcus",
+          "name": "Enterococcus spp (E. faecalis / E. faecium)"
+        }
+      ],
+      "drugs": [
+        {
+          "code": "GMS",
+          "name": "Gentamicin-Syn (Hiệp đồng liều cao)",
+          "rxKey": "gen",
+          "range": "500",
+          "bp": {
+            "staph_aureus": {
+              "noBp": true,
+              "note": "Chỉ áp dụng hiệp đồng diệt khuẩn cho Enterococcus spp."
+            },
+            "staph_cons": {
+              "noBp": true,
+              "note": "Chỉ áp dụng cho Enterococcus spp."
+            },
+            "enterococcus": {
+              "sMax": 500,
+              "iMax": null,
+              "rMin": 501,
+              "note": "S (≤500): Có hiệp đồng với Ampicillin/Vancomycin trong viêm nội tâm mạc; R (>500): Mất hiệp đồng."
+            }
+          }
+        },
+        {
+          "code": "GM",
+          "name": "Gentamicin",
+          "rxKey": "gen",
+          "range": "0.5 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "enterococcus": {
+              "intrinsicR": true,
+              "note": "Không báo cáo Gentamicin liều thường cho Enterococcus (xem Gentamicin-Syn)."
+            }
+          }
+        },
+        {
+          "code": "FOX",
+          "name": "Cefoxitin (Sàng lọc MRSA/MRCoNS)",
+          "rxKey": "fox",
+          "range": "2 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": null,
+              "rMin": 8,
+              "mrsaMarker": true,
+              "note": "MIC ≥8 µg/mL: Xác định MRSA (kháng toàn bộ Beta-lactam trừ Ceftaroline)."
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": null,
+              "rMin": 8,
+              "mrsaMarker": true,
+              "note": "Đại diện sàng lọc MRCoNS."
+            },
+            "enterococcus": {
+              "intrinsicR": true,
+              "note": "Enterococcus kháng tự nhiên mọi Cephalosporin."
+            }
+          }
+        },
+        {
+          "code": "OX",
+          "name": "Oxacillin",
+          "rxKey": "oxa",
+          "range": "0.25 – 2",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 2,
+              "iMax": null,
+              "rMin": 4,
+              "mrsaMarker": true
+            },
+            "staph_cons": {
+              "sMax": 0.5,
+              "iMax": null,
+              "rMin": 1,
+              "mrsaMarker": true,
+              "note": "Ngưỡng CoNS thấp hơn S. aureus (S ≤0.5, R ≥1 µg/mL)."
+            },
+            "enterococcus": {
+              "intrinsicR": true
+            }
+          }
+        },
+        {
+          "code": "P",
+          "name": "Penicillin G",
+          "rxKey": "pen",
+          "range": "0.03125 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 0.12,
+              "iMax": null,
+              "rMin": 0.25,
+              "note": "Nếu S ≤0.12 vẫn cần kiểm tra β-lactamase."
+            },
+            "staph_cons": {
+              "sMax": 0.12,
+              "iMax": null,
+              "rMin": 0.25
+            },
+            "enterococcus": {
+              "sMax": 8,
+              "iMax": null,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "AM",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "range": "0.125 – 8",
+          "bp": {
+            "staph_aureus": {
+              "noBp": true,
+              "note": "Suy ra từ Penicillin G / Cefoxitin."
+            },
+            "staph_cons": {
+              "noBp": true,
+              "note": "Suy ra từ Penicillin G / Cefoxitin."
+            },
+            "enterococcus": {
+              "sMax": 8,
+              "iMax": null,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "VA",
+          "name": "Vancomycin",
+          "rxKey": "van",
+          "range": "0.5 – 16",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 2,
+              "iMax": 8,
+              "rMin": 16,
+              "note": "Nếu MIC = 2 µg/mL trên nhiễm nặng MRSA: nguy cơ thất bại cao, cần giám sát AUC/MIC 400–600 hoặc đổi thuốc."
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "enterococcus": {
+              "sMax": 4,
+              "iMax": 16,
+              "rMin": 32
+            }
+          }
+        },
+        {
+          "code": "TEC",
+          "name": "Teicoplanin",
+          "rxKey": "tec",
+          "range": "0.5 – 16",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "staph_cons": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            },
+            "enterococcus": {
+              "sMax": 8,
+              "iMax": 16,
+              "rMin": 32
+            }
+          }
+        },
+        {
+          "code": "DAP",
+          "name": "Daptomycin",
+          "rxKey": "dap",
+          "range": "0.5 – 4",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 1,
+              "iMax": null,
+              "rMin": 2,
+              "note": "KHÔNG dùng cho viêm phổi (bị bất hoạt bởi surfactant phổi)."
+            },
+            "staph_cons": {
+              "sMax": 1,
+              "iMax": null,
+              "rMin": 2
+            },
+            "enterococcus": {
+              "sMax": 2,
+              "sddMax": 4,
+              "rMin": 8,
+              "note": "E. faecium: MIC ≤4 là SDD (cần liều cao 8–12 mg/kg/ngày)."
+            }
+          }
+        },
+        {
+          "code": "LZD",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "range": "0.5 – 4",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": null,
+              "rMin": 8
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": null,
+              "rMin": 8
+            },
+            "enterococcus": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8
+            }
+          }
+        },
+        {
+          "code": "CC",
+          "name": "Clindamycin (kiểm tra iMLSb)",
+          "rxKey": "cli",
+          "range": "0.25 – 2",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 0.5,
+              "iMax": 2,
+              "rMin": 4,
+              "dTestAffected": true
+            },
+            "staph_cons": {
+              "sMax": 0.5,
+              "iMax": 2,
+              "rMin": 4,
+              "dTestAffected": true
+            },
+            "enterococcus": {
+              "intrinsicR": true,
+              "note": "Enterococcus kháng tự nhiên Clindamycin."
+            }
+          }
+        },
+        {
+          "code": "E",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "range": "0.25 – 4",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 0.5,
+              "iMax": 4,
+              "rMin": 8
+            },
+            "staph_cons": {
+              "sMax": 0.5,
+              "iMax": 4,
+              "rMin": 8
+            },
+            "enterococcus": {
+              "sMax": 0.5,
+              "iMax": 4,
+              "rMin": 8
+            }
+          }
+        },
+        {
+          "code": "SXT",
+          "name": "Trimethoprim-Sulfamethoxazole",
+          "rxKey": "sxt",
+          "range": "0.5/9.5 – 2/38",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 2,
+              "iMax": null,
+              "rMin": 4
+            },
+            "staph_cons": {
+              "sMax": 2,
+              "iMax": null,
+              "rMin": 4
+            },
+            "enterococcus": {
+              "intrinsicR": true,
+              "note": "Không có hiệu quả lâm sàng in vivo trên Enterococcus."
+            }
+          }
+        },
+        {
+          "code": "FA",
+          "name": "Fusidic Acid",
+          "rxKey": "fa",
+          "range": "1 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 1,
+              "iMax": null,
+              "rMin": 2,
+              "note": "Tham khảo EUCAST (S ≤1, R >1 µg/mL); không dùng đơn trị đường toàn thân do dễ kháng nhanh."
+            },
+            "staph_cons": {
+              "sMax": 1,
+              "iMax": null,
+              "rMin": 2
+            },
+            "enterococcus": {
+              "noBp": true
+            }
+          }
+        },
+        {
+          "code": "FM",
+          "name": "Nitrofurantoin",
+          "rxKey": "nit",
+          "range": "16 – 64",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 32,
+              "iMax": 64,
+              "rMin": 128,
+              "urineOnly": true
+            },
+            "staph_cons": {
+              "sMax": 32,
+              "iMax": 64,
+              "rMin": 128,
+              "urineOnly": true
+            },
+            "enterococcus": {
+              "sMax": 32,
+              "iMax": 64,
+              "rMin": 128,
+              "urineOnly": true
+            }
+          }
+        },
+        {
+          "code": "CIP",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "range": "0.5 – 4",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "staph_cons": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "enterococcus": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4,
+              "urineOnly": true
+            }
+          }
+        },
+        {
+          "code": "LVX",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "range": "0.5 – 4",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "staph_cons": {
+              "sMax": 1,
+              "iMax": 2,
+              "rMin": 4
+            },
+            "enterococcus": {
+              "sMax": 2,
+              "iMax": 4,
+              "rMin": 8,
+              "urineOnly": true
+            }
+          }
+        },
+        {
+          "code": "D",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "range": "0.5 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "enterococcus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "MI",
+          "name": "Minocycline",
+          "rxKey": "min",
+          "range": "0.5 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "enterococcus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "TE",
+          "name": "Tetracycline",
+          "rxKey": "tet",
+          "range": "0.5 – 8",
+          "bp": {
+            "staph_aureus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "staph_cons": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            },
+            "enterococcus": {
+              "sMax": 4,
+              "iMax": 8,
+              "rMin": 16
+            }
+          }
+        },
+        {
+          "code": "SYN",
+          "name": "Quinupristin-dalfopristin (No Report)",
+          "rxKey": "",
+          "range": "0.5 – 2",
+          "bp": {
+            "staph_aureus": {
+              "noReport": true,
+              "note": "Ẩn báo cáo trên cấu hình BD Phoenix BVQH."
+            },
+            "staph_cons": {
+              "noReport": true,
+              "note": "Ẩn báo cáo trên cấu hình BD Phoenix BVQH."
+            },
+            "enterococcus": {
+              "noReport": true,
+              "note": "Ẩn báo cáo (E. faecalis kháng tự nhiên)."
+            }
+          }
+        }
+      ]
+    }
+  },
+  "manual_panels": {
+    "enterobacterales": {
+      "id": "enterobacterales",
+      "name": "1. Họ Vi khuẩn đường ruột (Enterobacterales — 21 khoanh giấy)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 16–18 giờ.",
+      "special_tests": "Phát hiện ESBL (E. coli, K. pneumoniae, K. oxytoca, P. mirabilis): hiệu đường kính Ceftazidime/Cefotaxime + Clavulanate ≥ 5 mm hoặc hiệu ứng nút chai champagne với Amox-Clav (phục vụ KSNK/dịch tễ).",
+      "drugs": [
+        {
+          "code": "Am 10",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Ac 20/10",
+          "name": "Amoxicillin/clavulanic acid",
+          "rxKey": "amc",
+          "rMax": 13,
+          "sMin": 18
+        },
+        {
+          "code": "As 10/10",
+          "name": "Ampicillin/sulbactam",
+          "rxKey": "sam",
+          "rMax": 11,
+          "sMin": 15
+        },
+        {
+          "code": "Tz 100/10",
+          "name": "Piperacillin/tazobactam",
+          "rxKey": "tzp",
+          "rMax": 17,
+          "sMin": 21,
+          "note": "Phiếu BVQH 2025: R ≤17, I 18–20, S ≥21 (CLSI mới: SDD 15–20, R ≤14)."
+        },
+        {
+          "code": "Cz 30",
+          "name": "Cefazolin",
+          "rxKey": "cfz",
+          "rMax": 19,
+          "sMin": 23,
+          "note": "Toàn thân S ≥23; NT tiểu không biến chứng S ≥15 mm."
+        },
+        {
+          "code": "Cu 30",
+          "name": "Cefuroxime",
+          "rxKey": "cxm",
+          "rMax": 14,
+          "sMin": 18
+        },
+        {
+          "code": "Ct 30",
+          "name": "Cefotaxime",
+          "rxKey": "ctx",
+          "rMax": 22,
+          "sMin": 26
+        },
+        {
+          "code": "Ca 30",
+          "name": "Ceftazidime",
+          "rxKey": "caz",
+          "rMax": 17,
+          "sMin": 21
+        },
+        {
+          "code": "Ci 30",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Cp 30",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "rMax": 18,
+          "sMin": 25,
+          "iLabel": "SDD",
+          "note": "19–24 mm là SDD (dùng liều cao 2g IV q8h)."
+        },
+        {
+          "code": "Ep 10",
+          "name": "Ertapenem",
+          "rxKey": "ert",
+          "rMax": 18,
+          "sMin": 22
+        },
+        {
+          "code": "Ip 10",
+          "name": "Imipenem",
+          "rxKey": "ipm",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Mp 10",
+          "name": "Meropenem",
+          "rxKey": "mem",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Ak 30",
+          "name": "Amikacin",
+          "rxKey": "amk",
+          "rMax": 14,
+          "sMin": 17,
+          "note": "CLSI mới nâng ngưỡng Enterobacterales (S ≥18 mm)."
+        },
+        {
+          "code": "Gm 10",
+          "name": "Gentamicin",
+          "rxKey": "gen",
+          "rMax": 12,
+          "sMin": 15,
+          "note": "CLSI mới nâng ngưỡng Enterobacterales (S ≥18 mm)."
+        },
+        {
+          "code": "Cf 5",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "rMax": 21,
+          "sMin": 26
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 16,
+          "sMin": 21
+        },
+        {
+          "code": "Bt 25",
+          "name": "Trimethoprim/Sulfamethoxazole",
+          "rxKey": "sxt",
+          "rMax": 10,
+          "sMin": 16
+        },
+        {
+          "code": "Dx 30",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "rMax": 10,
+          "sMin": 14
+        },
+        {
+          "code": "Fo 200",
+          "name": "Fosfomycin (Chỉ nước tiểu E. coli)",
+          "rxKey": "fos",
+          "rMax": 12,
+          "sMin": 16,
+          "urineOnly": true
+        },
+        {
+          "code": "Ni 300",
+          "name": "Nitrofurantoin (Chỉ nước tiểu)",
+          "rxKey": "nit",
+          "rMax": 14,
+          "sMin": 17,
+          "urineOnly": true
+        }
+      ]
+    },
+    "paeruginosa": {
+      "id": "paeruginosa",
+      "name": "2. Pseudomonas aeruginosa (8 khoanh giấy · Cập nhật CLSI M100 Ed.36 - 2026)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 16–18 giờ.",
+      "special_tests": "CLSI M100 Ed.36 (2026): Đã bỏ Gentamicin; Amikacin CHỈ báo cáo cho mẫu nước tiểu; Colistin KHÔNG làm khoanh giấy & không còn mức S (chỉ I ≤2 / R ≥4 µg/mL bằng vi pha loãng canh thang).",
+      "drugs": [
+        {
+          "code": "Tz 100/10",
+          "name": "Piperacillin/tazobactam",
+          "rxKey": "tzp",
+          "rMax": 14,
+          "sMin": 21,
+          "magCat": "pen_anti_p",
+          "note": "CLSI 2026: R ≤14, I 15–20, S ≥21 mm."
+        },
+        {
+          "code": "Ca 30",
+          "name": "Ceftazidime",
+          "rxKey": "caz",
+          "rMax": 14,
+          "sMin": 18,
+          "magCat": "ceph_anti_p"
+        },
+        {
+          "code": "Cp 30",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "rMax": 14,
+          "sMin": 18,
+          "magCat": "ceph_anti_p"
+        },
+        {
+          "code": "Ip 10",
+          "name": "Imipenem",
+          "rxKey": "ipm",
+          "rMax": 15,
+          "sMin": 19,
+          "magCat": "carbapenem"
+        },
+        {
+          "code": "Mp 10",
+          "name": "Meropenem",
+          "rxKey": "mem",
+          "rMax": 15,
+          "sMin": 19,
+          "magCat": "carbapenem"
+        },
+        {
+          "code": "Ak 30",
+          "name": "Amikacin (Chỉ báo cáo nước tiểu — CLSI 2026)",
+          "rxKey": "amk",
+          "rMax": 14,
+          "sMin": 17,
+          "magCat": "aminoglycoside",
+          "urineOnly": true,
+          "note": "CLSI M100 Ed.36: Chỉ báo cáo khi bệnh phẩm là Nước tiểu!"
+        },
+        {
+          "code": "Cf 5",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "rMax": 18,
+          "sMin": 25,
+          "magCat": "fq",
+          "note": "Ngưỡng siết chặt CLSI 2026 (S ≥25 mm)."
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 14,
+          "sMin": 22,
+          "magCat": "fq",
+          "note": "Ngưỡng siết chặt CLSI 2026 (S ≥22 mm)."
+        }
+      ]
+    },
+    "acinetobacter": {
+      "id": "acinetobacter",
+      "name": "3. Acinetobacter spp (15 khoanh giấy)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 20–24 giờ.",
+      "special_tests": "Tetracycline ghi chú riêng cho mẫu nước tiểu; nhiễm CRAB cân nhắc Sulbactam liều cao (Ampicillin/sulbactam), Minocycline, hoặc Colistin (MIC vi pha loãng canh thang).",
+      "drugs": [
+        {
+          "code": "As 10/10",
+          "name": "Ampicillin/sulbactam",
+          "rxKey": "sam",
+          "rMax": 11,
+          "sMin": 15
+        },
+        {
+          "code": "Tz 100/10",
+          "name": "Piperacillin/tazobactam",
+          "rxKey": "tzp",
+          "rMax": 17,
+          "sMin": 21
+        },
+        {
+          "code": "Ca 30",
+          "name": "Ceftazidime",
+          "rxKey": "caz",
+          "rMax": 14,
+          "sMin": 18
+        },
+        {
+          "code": "Ci 30",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "rMax": 13,
+          "sMin": 21
+        },
+        {
+          "code": "Ct 30",
+          "name": "Cefotaxime",
+          "rxKey": "ctx",
+          "rMax": 14,
+          "sMin": 23
+        },
+        {
+          "code": "Cp 30",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "rMax": 14,
+          "sMin": 18
+        },
+        {
+          "code": "Ip 10",
+          "name": "Imipenem",
+          "rxKey": "ipm",
+          "rMax": 18,
+          "sMin": 22
+        },
+        {
+          "code": "Mp 10",
+          "name": "Meropenem",
+          "rxKey": "mem",
+          "rMax": 14,
+          "sMin": 18
+        },
+        {
+          "code": "Ak 30",
+          "name": "Amikacin",
+          "rxKey": "amk",
+          "rMax": 14,
+          "sMin": 17
+        },
+        {
+          "code": "Gm 10",
+          "name": "Gentamicin",
+          "rxKey": "gen",
+          "rMax": 12,
+          "sMin": 15
+        },
+        {
+          "code": "Cf 5",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "rMax": 15,
+          "sMin": 21
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Bt 25",
+          "name": "Trimethoprim/Sulfamethoxazole",
+          "rxKey": "sxt",
+          "rMax": 10,
+          "sMin": 16
+        },
+        {
+          "code": "Dx 30",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "rMax": 9,
+          "sMin": 13
+        },
+        {
+          "code": "Te 30",
+          "name": "Tetracycline (Chỉ nước tiểu)",
+          "rxKey": "tet",
+          "rMax": 11,
+          "sMin": 15,
+          "urineOnly": true
+        }
+      ]
+    },
+    "staphylococcus": {
+      "id": "staphylococcus",
+      "name": "4. Staphylococcus spp (11 khoanh giấy + Cefoxitin MRSA + D-test)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 16–18 giờ (đủ 24h cho Cefoxitin nếu cần).",
+      "special_tests": "Dùng Cefoxitin (Cn 30) đại diện Oxacillin (S. aureus: R ≤21/S ≥22; CoNS & phiếu BVQH: R ≤24/S ≥25). D-test: đặt Er (15) cách cL (2) đúng 15 mm; nếu dẹt chữ D → khóa Clindamycin sang R! Vancomycin KHÔNG làm đĩa giấy — phải dùng MIC.",
+      "drugs": [
+        {
+          "code": "Cn 30",
+          "name": "Cefoxitin (Đại diện Oxacillin — Sàng lọc MRSA/MRCoNS)",
+          "rxKey": "fox",
+          "rMax": 24,
+          "sMin": 25,
+          "mrsaMarker": true,
+          "note": "Phiếu BVQH: R ≤24, S ≥25 mm (Lưu ý CLSI: S. aureus R ≤21 / S ≥22; CoNS R ≤24 / S ≥25)."
+        },
+        {
+          "code": "Pn 10U",
+          "name": "Penicillin",
+          "rxKey": "pen",
+          "rMax": 28,
+          "sMin": 29,
+          "note": "Nếu ≥29 mm, làm thêm thử nghiệm β-lactamase."
+        },
+        {
+          "code": "Gm 10",
+          "name": "Gentamicin",
+          "rxKey": "gen",
+          "rMax": 12,
+          "sMin": 15
+        },
+        {
+          "code": "Er 15",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "rMax": 13,
+          "sMin": 23
+        },
+        {
+          "code": "cL 2",
+          "name": "Clindamycin (Kiểm tra D-test với Er)",
+          "rxKey": "cli",
+          "rMax": 14,
+          "sMin": 21,
+          "dTestAffected": true
+        },
+        {
+          "code": "Cf 5",
+          "name": "Ciprofloxacin",
+          "rxKey": "cip",
+          "rMax": 15,
+          "sMin": 21
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 15,
+          "sMin": 19
+        },
+        {
+          "code": "Bt 25",
+          "name": "Trimethoprim/Sulfamethoxazole",
+          "rxKey": "sxt",
+          "rMax": 10,
+          "sMin": 16
+        },
+        {
+          "code": "Dx 30",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "rMax": 12,
+          "sMin": 16
+        },
+        {
+          "code": "Lz 30",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "rMax": 20,
+          "sMin": 21
+        },
+        {
+          "code": "Rf 5",
+          "name": "Rifampin (Chỉ phối hợp, không đơn trị)",
+          "rxKey": "rif",
+          "rMax": 16,
+          "sMin": 20
+        }
+      ]
+    },
+    "enterococcus": {
+      "id": "enterococcus",
+      "name": "5. Enterococcus spp (9 khoanh giấy)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 16–18 giờ (đủ 24 giờ cho Vancomycin).",
+      "special_tests": "Enterococcus kháng tự nhiên với mọi Cephalosporin, Clindamycin, SXT và Aminoglycoside liều thường. Đọc Vancomycin dưới ánh sáng truyền qua sau 24 giờ.",
+      "drugs": [
+        {
+          "code": "Pn 10U",
+          "name": "Penicillin",
+          "rxKey": "pen",
+          "rMax": 14,
+          "sMin": 15
+        },
+        {
+          "code": "Am 10",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "rMax": 16,
+          "sMin": 17
+        },
+        {
+          "code": "Va 30",
+          "name": "Vancomycin (Đọc sau 24 giờ)",
+          "rxKey": "van",
+          "rMax": 14,
+          "sMin": 17
+        },
+        {
+          "code": "Dx 30",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "rMax": 12,
+          "sMin": 16
+        },
+        {
+          "code": "Er 15",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "rMax": 13,
+          "sMin": 23
+        },
+        {
+          "code": "Cl 30",
+          "name": "Chloramphenicol",
+          "rxKey": "chl",
+          "rMax": 12,
+          "sMin": 18
+        },
+        {
+          "code": "Lz 30",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "rMax": 20,
+          "sMin": 23
+        },
+        {
+          "code": "Cf 5",
+          "name": "Ciprofloxacin (Chỉ nước tiểu)",
+          "rxKey": "cip",
+          "rMax": 15,
+          "sMin": 21,
+          "urineOnly": true
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin (Chỉ nước tiểu)",
+          "rxKey": "lvx",
+          "rMax": 13,
+          "sMin": 17,
+          "urineOnly": true
+        }
+      ]
+    },
+    "spneumoniae": {
+      "id": "spneumoniae",
+      "name": "6. Streptococcus pneumoniae (9 khoanh + Ceftriaxone E-test + Optochin)",
+      "media": "MHA + 5% máu cừu, 5% CO₂, 35°C, 20–24 giờ.",
+      "special_tests": "Optochin định danh; Oxacillin 1µg ≥20 mm sàng lọc nhạy Penicillin (nếu ≤19 mm bắt buộc làm MIC Penicillin/Ceftriaxone). Ceftriaxone E-test tách 2 ngưỡng Trong màng não (S ≤0.5) & Ngoài màng não (S ≤1 µg/mL). D-test Er–cL cách 12 mm.",
+      "drugs": [
+        {
+          "code": "Ox 1µg",
+          "name": "Oxacillin 1µg (Sàng lọc Penicillin)",
+          "rxKey": "pen",
+          "rMax": 19,
+          "sMin": 20,
+          "note": "≥20 mm: Suy ra nhạy Penicillin; ≤19 mm: Phải định lượng MIC!"
+        },
+        {
+          "code": "CRO E-test",
+          "name": "Ceftriaxone (E-test MIC, µg/mL)",
+          "rxKey": "cro",
+          "isMic": true,
+          "sMax": 1,
+          "iMax": 2,
+          "rMin": 4,
+          "csfSMax": 0.5,
+          "csfIMax": 1,
+          "csfRMin": 2,
+          "note": "Tự chuyển ngưỡng Trong màng não (S ≤0.5) khi chọn bệnh phẩm Dịch não tủy."
+        },
+        {
+          "code": "Va 30",
+          "name": "Vancomycin",
+          "rxKey": "van",
+          "sOnly": true,
+          "sMin": 17
+        },
+        {
+          "code": "Er 15",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "rMax": 15,
+          "sMin": 21
+        },
+        {
+          "code": "cL 2",
+          "name": "Clindamycin (D-test cách 12 mm)",
+          "rxKey": "cli",
+          "rMax": 15,
+          "sMin": 19,
+          "dTestAffected": true
+        },
+        {
+          "code": "Az 15",
+          "name": "Azithromycin",
+          "rxKey": "azm",
+          "rMax": 13,
+          "sMin": 18
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Bt 25",
+          "name": "Trimethoprim/Sulfamethoxazole",
+          "rxKey": "sxt",
+          "rMax": 15,
+          "sMin": 19
+        },
+        {
+          "code": "Lz 30",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "sOnly": true,
+          "sMin": 21
+        },
+        {
+          "code": "Dx 30",
+          "name": "Doxycycline",
+          "rxKey": "dox",
+          "rMax": 24,
+          "sMin": 28
+        }
+      ]
+    },
+    "strep_beta": {
+      "id": "strep_beta",
+      "name": "7. Streptococcus spp — Nhóm tan máu Beta (13 khoanh giấy)",
+      "media": "MHA + 5% máu cừu, 5% CO₂, 35°C, 20–24 giờ.",
+      "special_tests": "Penicillin / Ampicillin / Cephalosporin / Vancomycin / Linezolid chỉ có ngưỡng Nhạy (S) — nếu thấp hơn ngưỡng cần kiểm tra lại định danh & gửi kiểm chuẩn. Kiểm tra D-test Er–cL cách 12 mm.",
+      "drugs": [
+        {
+          "code": "Pn 10U",
+          "name": "Penicillin",
+          "rxKey": "pen",
+          "sOnly": true,
+          "sMin": 24
+        },
+        {
+          "code": "Am 10",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "sOnly": true,
+          "sMin": 24
+        },
+        {
+          "code": "Cp 30",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "sOnly": true,
+          "sMin": 24
+        },
+        {
+          "code": "Ct 30",
+          "name": "Cefotaxime",
+          "rxKey": "ctx",
+          "sOnly": true,
+          "sMin": 24
+        },
+        {
+          "code": "Ci 30",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "sOnly": true,
+          "sMin": 24
+        },
+        {
+          "code": "Va 30",
+          "name": "Vancomycin",
+          "rxKey": "van",
+          "sOnly": true,
+          "sMin": 17
+        },
+        {
+          "code": "Er 15",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "rMax": 15,
+          "sMin": 21
+        },
+        {
+          "code": "cL 2",
+          "name": "Clindamycin (D-test cách 12 mm)",
+          "rxKey": "cli",
+          "rMax": 15,
+          "sMin": 19,
+          "dTestAffected": true
+        },
+        {
+          "code": "Az 15",
+          "name": "Azithromycin",
+          "rxKey": "azm",
+          "rMax": 13,
+          "sMin": 18
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Cl 30",
+          "name": "Chloramphenicol",
+          "rxKey": "chl",
+          "rMax": 17,
+          "sMin": 21
+        },
+        {
+          "code": "Lz 30",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "sOnly": true,
+          "sMin": 21
+        },
+        {
+          "code": "Te 30",
+          "name": "Tetracycline",
+          "rxKey": "tet",
+          "rMax": 18,
+          "sMin": 23
+        }
+      ]
+    },
+    "strep_viridans": {
+      "id": "strep_viridans",
+      "name": "8. Streptococcus spp — Nhóm Viridans (10 khoanh giấy)",
+      "media": "MHA + 5% máu cừu, 5% CO₂, 35°C, 20–24 giờ.",
+      "special_tests": "Penicillin cho nhóm Viridans phải dùng phương pháp MIC (không dùng đĩa giấy). Kiểm tra D-test Er–cL cách 12 mm.",
+      "drugs": [
+        {
+          "code": "Cp 30",
+          "name": "Cefepime",
+          "rxKey": "fep",
+          "rMax": 21,
+          "sMin": 24
+        },
+        {
+          "code": "Ct 30",
+          "name": "Cefotaxime",
+          "rxKey": "ctx",
+          "rMax": 25,
+          "sMin": 28
+        },
+        {
+          "code": "Ci 30",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "rMax": 24,
+          "sMin": 27
+        },
+        {
+          "code": "Va 30",
+          "name": "Vancomycin",
+          "rxKey": "van",
+          "sOnly": true,
+          "sMin": 17
+        },
+        {
+          "code": "Er 15",
+          "name": "Erythromycin",
+          "rxKey": "ery",
+          "rMax": 15,
+          "sMin": 21
+        },
+        {
+          "code": "cL 2",
+          "name": "Clindamycin (D-test cách 12 mm)",
+          "rxKey": "cli",
+          "rMax": 15,
+          "sMin": 19,
+          "dTestAffected": true
+        },
+        {
+          "code": "Az 15",
+          "name": "Azithromycin",
+          "rxKey": "azm",
+          "rMax": 13,
+          "sMin": 18
+        },
+        {
+          "code": "Lv 5",
+          "name": "Levofloxacin",
+          "rxKey": "lvx",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Cl 30",
+          "name": "Chloramphenicol",
+          "rxKey": "chl",
+          "rMax": 17,
+          "sMin": 21
+        },
+        {
+          "code": "Lz 30",
+          "name": "Linezolid",
+          "rxKey": "lzd",
+          "sOnly": true,
+          "sMin": 21
+        }
+      ]
+    },
+    "salmonella_shigella": {
+      "id": "salmonella_shigella",
+      "name": "9. Salmonella, Shigella spp (12 khoanh giấy)",
+      "media": "Thạch Mueller-Hinton (MHA), khí trường thường, 35°C, 16–18 giờ.",
+      "special_tests": "KHÔNG báo cáo Cephalosporin thế hệ 1–2 và Aminoglycoside (kém hiệu quả in vivo dù in vitro nhạy). Ciprofloxacin trên Salmonella áp dụng ngưỡng chặt S ≥31 mm! Phát hiện ESBL (Δ ≥5 mm / nút chai champagne) phục vụ KSNK.",
+      "drugs": [
+        {
+          "code": "Am 10",
+          "name": "Ampicillin",
+          "rxKey": "amp",
+          "rMax": 13,
+          "sMin": 17
+        },
+        {
+          "code": "Ci 30",
+          "name": "Ceftriaxone",
+          "rxKey": "cro",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Ct 30",
+          "name": "Cefotaxime",
+          "rxKey": "ctx",
+          "rMax": 22,
+          "sMin": 26
+        },
+        {
+          "code": "Ca 30",
+          "name": "Ceftazidime",
+          "rxKey": "caz",
+          "rMax": 17,
+          "sMin": 21
+        },
+        {
+          "code": "Ip 10",
+          "name": "Imipenem",
+          "rxKey": "ipm",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Mp 10",
+          "name": "Meropenem",
+          "rxKey": "mem",
+          "rMax": 19,
+          "sMin": 23
+        },
+        {
+          "code": "Bt 25",
+          "name": "Trimethoprim/Sulfamethoxazole",
+          "rxKey": "sxt",
+          "rMax": 10,
+          "sMin": 16
+        },
+        {
+          "code": "Cl 30",
+          "name": "Chloramphenicol",
+          "rxKey": "chl",
+          "rMax": 12,
+          "sMin": 18
+        },
+        {
+          "code": "Az 15",
+          "name": "Azithromycin (S. Typhi)",
+          "rxKey": "azm",
+          "rMax": 12,
+          "sMin": 13,
+          "note": "Áp dụng cho Salmonella enterica ser. Typhi (S ≥13, R ≤12 mm)."
+        },
+        {
+          "code": "Cf 5 (Sal)",
+          "name": "Ciprofloxacin — Salmonella spp",
+          "rxKey": "cip",
+          "rMax": 20,
+          "sMin": 31,
+          "note": "Ngưỡng riêng cho Salmonella: R ≤20, I 21–30, S ≥31 mm!"
+        },
+        {
+          "code": "Cf 5 (Shi)",
+          "name": "Ciprofloxacin — Shigella spp",
+          "rxKey": "cip",
+          "rMax": 21,
+          "sMin": 26,
+          "note": "Ngưỡng cho Shigella: R ≤21, I 22–25, S ≥26 mm."
+        },
+        {
+          "code": "Lv 5 (Shi)",
+          "name": "Levofloxacin — Shigella spp",
+          "rxKey": "lvx",
+          "rMax": 16,
+          "sMin": 21
+        }
+      ]
+    }
+  }
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dược Lâm Sàng CDSS v3 — BV Phong - Da liễu TW Quy Hòa | Phòng QLCL</title>
+  <title>Dược Lâm Sàng CDSS v3.1 — CLSI 2026 &amp; KSĐ BVQH | Phòng QLCL</title>
   <link rel="manifest" href="manifest.webmanifest" />
   <meta name="theme-color" content="#0d213f" />
   <link rel="stylesheet" href="styles.css" />
@@ -18,7 +18,7 @@
   <header class="topbar no-print">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon">Rx3</div>
+        <div class="brand-icon">Rx3.1</div>
         <div>
           <h1 id="hdr-app-title">Trợ Lý Dược Lâm Sàng — CDSS v3</h1>
           <small id="hdr-org-sub">Bệnh viện Phong - Da liễu Trung ương Quy Hòa · Phòng Quản lý chất lượng · Thiết kế: DS. Lương Văn Hội</small>
@@ -43,7 +43,7 @@
         <strong>Lưu ý an toàn y khoa:</strong> Công cụ hỗ trợ tham khảo cho Dược sĩ / Bác sĩ; không nhập họ tên/SĐT/CCCD bệnh nhân; luôn đối chiếu Dược thư QG, QĐ BYT, ESC, ADA, Sanford Guide và SmPC trước khi quyết định lâm sàng.
       </div>
       <div class="status-pills">
-        <span id="online-status-pill" class="status-pill status-online">● Online · v3.0.0</span>
+        <span id="online-status-pill" class="status-pill status-online">● Online · v3.1.0</span>
         <span id="domain-pill" class="status-pill status-domain">phantichkhangsinhbvqh.netlify.app</span>
       </div>
     </div>
@@ -58,7 +58,7 @@
       <button class="nav-btn" data-target="tab-protocols">2. Phác đồ Chuyên khoa (3 nhánh)</button>
       <button class="nav-btn" data-target="tab-audit">3. Rà soát đơn & Tương tác <span id="badge-audit" class="pill-badge badge-ok">0</span></button>
       <button class="nav-btn" data-target="tab-pcne">4. Nhật ký PCNE v9.1 <span id="badge-logs" class="pill-badge badge-ok">0</span></button>
-      <button class="nav-btn" data-target="tab-prep">5. Pha truyền IV & Vi sinh</button>
+      <button class="nav-btn" data-target="tab-prep">5. KSĐ BVQH (CLSI 2026) &amp; Pha truyền IV</button>
       <button class="nav-btn nav-btn-sbar" data-target="tab-sbar">6. Phiếu Hội chẩn SBAR (In A4 / PDF)</button>
     </nav>
 
@@ -330,27 +330,125 @@
       </div>
     </section>
 
-    <!-- TAB 5: IV PREP + ANTIBIOGRAM -->
+    <!-- TAB 5: BVQH AST (CLSI M100 ED.36 - 2026) + IV PREP + ANTIBIOGRAM -->
     <section id="tab-prep" class="tab-panel">
-      <div class="card">
-        <h2>Hướng dẫn Pha truyền IV & Bơm tiêm điện ICU (Kháng sinh · UFH · Insulin)</h2>
-        <p id="prep-subtitle" class="muted"></p>
-        <div id="prep-cards" class="prep-grid"></div>
+      <div class="branch-switch">
+        <button type="button" class="prep-sub-btn active" data-sub="ast">A. Phiên giải KSĐ BVQH (CLSI 2026 · 11 bảng)</button>
+        <button type="button" class="prep-sub-btn" data-sub="clsi2026">B. Cập nhật CLSI M100 Ed.36 (2026)</button>
+        <button type="button" class="prep-sub-btn" data-sub="iv">C. Pha truyền IV &amp; Kháng sinh đồ tích lũy</button>
       </div>
 
-      <div class="card">
-        <h3>Cấu hình Kháng sinh đồ Cơ sở (Local Antibiogram)</h3>
-        <p class="muted">Nhập số liệu vi sinh thực tế tại Bệnh viện Phong - Da liễu Trung ương Quy Hòa để hệ thống cảnh báo khi độ nhạy kinh nghiệm dưới ngưỡng an toàn (VD: Ceftriaxone &lt; 80%).</p>
-        <form id="abg-form">
-          <div class="grid-3">
-            <div class="field"><label for="abg-hosp">Tên Khoa / Bệnh viện</label><input type="text" id="abg-hosp" /></div>
-            <div class="field"><label for="abg-quarter">Kỳ cập nhật</label><input type="text" id="abg-quarter" placeholder="VD: Q4/2026" /></div>
-            <div class="field"><label for="abg-cro-s">Enterobacterales nhạy Ceftriaxone (%)</label><input type="number" id="abg-cro-s" min="0" max="100" placeholder="VD: 68" /></div>
-            <div class="field"><label for="abg-mrsa">Tỷ lệ MRSA trong S. aureus (%)</label><input type="number" id="abg-mrsa" min="0" max="100" placeholder="VD: 55" /></div>
-            <div class="field"><label for="abg-tzp-s">P. aeruginosa nhạy TZP (%)</label><input type="number" id="abg-tzp-s" min="0" max="100" placeholder="VD: 76" /></div>
+      <!-- SUB A: INTERACTIVE AST INTERPRETER -->
+      <div id="sub-ast">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>Bộ phiên giải Kháng sinh đồ chuẩn BVQH &amp; CLSI M100 Ed.36 (2026)</h2>
+              <p class="muted">Đầy đủ <strong>2 Panel máy tự động BD Phoenix</strong> (<code>NMIC/ID-504</code>, <code>PMIC/ID-95</code>) và <strong>đủ 9 bảng đặt đĩa giấy thủ công (2025)</strong> đang áp dụng tại Bệnh viện Phong - Da liễu TW Quy Hòa. Nhập giá trị đường kính (mm) hoặc MIC (µg/mL) để tự động phiên giải S / I / SDD / R, phân loại MDR/XDR và cảnh báo quy tắc 2026.</p>
+            </div>
+            <div class="btn-group">
+              <button type="button" class="btn-outline btn-sm" id="btn-ast-demo">⚡ Nạp ca mẫu P. aeruginosa 2026</button>
+              <button type="button" class="btn-outline btn-sm" id="btn-ast-clear">Xóa số nhập</button>
+            </div>
           </div>
-          <div style="margin-top:10px;"><button type="submit" class="btn-primary">Lưu Kháng sinh đồ Cơ sở</button></div>
-        </form>
+
+          <div class="grid-3" style="margin-top:10px;">
+            <div class="field">
+              <label for="ast-method">1. Phương pháp xét nghiệm tại BVQH</label>
+              <select id="ast-method">
+                <option value="manual">Thủ công — Khoanh giấy khuếch tán / E-test (9 nhóm VK)</option>
+                <option value="nmic_504">Tự động BD Phoenix — Gram âm (Panel NMIC/ID-504 · 18 KS)</option>
+                <option value="pmic_95">Tự động BD Phoenix — Gram dương (Panel PMIC/ID-95 · 21 KS)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ast-organism">2. Nhóm / Loài vi khuẩn phân lập</label>
+              <select id="ast-organism"></select>
+            </div>
+            <div class="field">
+              <label for="ast-specimen">3. Loại bệnh phẩm (ảnh hưởng Amikacin / CRO màng não / NT tiểu)</label>
+              <select id="ast-specimen">
+                <option value="wound">Vết thương / Mủ / Da – Mô mềm</option>
+                <option value="resp">Đờm / Dịch phế quản (Hô hấp)</option>
+                <option value="blood">Máu / Nhiễm khuẩn huyết</option>
+                <option value="urine">Nước tiểu (Tiết niệu)</option>
+                <option value="csf">Dịch não tủy (Viêm màng não)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="check-row" style="margin-top:10px;">
+            <label class="check-pill"><input type="checkbox" id="ast-dtest" /> D-test / iMLSb dương tính (Tự khóa Clindamycin sang Kháng — R)</label>
+            <label class="check-pill"><input type="checkbox" id="ast-esbl" /> ESBL dương tính (Δ ≥5 mm / Nút chai champagne — Ghi nhận KSNK)</label>
+          </div>
+
+          <div id="ast-panel-meta" class="ast-meta-box"></div>
+          <div id="ast-summary-bar" class="ast-summary-bar"></div>
+
+          <div class="table-wrap" style="margin-top:10px;">
+            <table class="ast-table">
+              <thead>
+                <tr>
+                  <th style="width:11%;">Mã / Khoanh</th>
+                  <th style="width:24%;">Kháng sinh</th>
+                  <th style="width:17%;">Ngưỡng S / I / R</th>
+                  <th style="width:14%;">Nhập kết quả</th>
+                  <th style="width:13%;">Phiên giải</th>
+                  <th>Ghi chú kỹ thuật &amp; CLSI 2026</th>
+                </tr>
+              </thead>
+              <tbody id="ast-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="card-head" style="margin-top:12px;">
+            <div class="muted">Đồng bộ kết quả Kháng sinh đồ trực tiếp sang các phân hệ khác:</div>
+            <div class="btn-group">
+              <button type="button" class="btn-outline btn-sm" id="btn-ast-to-rx">+ Nạp các KS còn Nhạy (S) sang Tab 3</button>
+              <button type="button" class="btn-primary btn-sm" id="btn-ast-to-sbar">🖨 Chuyển kết quả KSĐ sang Phiếu SBAR A4</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB B: CLSI M100 ED.36 (2026) REFERENCE -->
+      <div id="sub-clsi2026" class="hidden">
+        <div class="card">
+          <h2>Tóm tắt điểm cập nhật trọng yếu — CLSI M100 Phiên bản 36 (2026)</h2>
+          <p class="muted">Đối chiếu theo nghiên cứu Rymbai &amp; Borah (<em>Int J Basic Clin Pharmacol</em>, 2026;15(5):1002–1009): khi áp dụng CLSI M100 Ed.36 trên 200 chủng <em>P. aeruginosa</em> lâm sàng, có <strong>15,2%</strong> kết quả (285/1.871) thay đổi phân loại S/I/R, trong đó <strong>51,5%</strong> chủng đạt tiêu chuẩn XDR theo Magiorakos.</p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Kháng sinh</th><th>Ngưỡng trước đây</th><th>CLSI M100 Ed.36 (2026)</th><th>Tác động lâm sàng &amp; Dược lâm sàng</th></tr>
+              </thead>
+              <tbody id="clsi2026-ref-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUB C: IV PREP + LOCAL ANTIBIOGRAM -->
+      <div id="sub-iv" class="hidden">
+        <div class="card">
+          <h2>Hướng dẫn Pha truyền IV &amp; Bơm tiêm điện ICU (Kháng sinh · UFH · Insulin)</h2>
+          <p id="prep-subtitle" class="muted"></p>
+          <div id="prep-cards" class="prep-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>Cấu hình Kháng sinh đồ tích lũy Cơ sở (Local Antibiogram)</h3>
+          <p class="muted">Nhập số liệu vi sinh tổng hợp theo quý tại Bệnh viện Phong - Da liễu Trung ương Quy Hòa để hệ thống cảnh báo phác đồ kinh nghiệm ở Tab 2 khi độ nhạy xuống dưới ngưỡng an toàn (VD: Ceftriaxone &lt; 80%).</p>
+          <form id="abg-form">
+            <div class="grid-3">
+              <div class="field"><label for="abg-hosp">Tên Khoa / Bệnh viện</label><input type="text" id="abg-hosp" /></div>
+              <div class="field"><label for="abg-quarter">Kỳ cập nhật</label><input type="text" id="abg-quarter" placeholder="VD: Q4/2026" /></div>
+              <div class="field"><label for="abg-cro-s">Enterobacterales nhạy Ceftriaxone (%)</label><input type="number" id="abg-cro-s" min="0" max="100" placeholder="VD: 68" /></div>
+              <div class="field"><label for="abg-mrsa">Tỷ lệ MRSA trong S. aureus (%)</label><input type="number" id="abg-mrsa" min="0" max="100" placeholder="VD: 55" /></div>
+              <div class="field"><label for="abg-tzp-s">P. aeruginosa nhạy TZP (%)</label><input type="number" id="abg-tzp-s" min="0" max="100" placeholder="VD: 76" /></div>
+            </div>
+            <div style="margin-top:10px;"><button type="submit" class="btn-primary">Lưu Kháng sinh đồ Cơ sở</button></div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -441,7 +539,7 @@
       <strong>Bệnh viện Phong - Da liễu Trung ương Quy Hòa</strong> · Phòng Quản lý chất lượng · Thiết kế & vận hành: <strong>DS. Lương Văn Hội</strong>
     </div>
     <div>
-      Phiên bản <span id="ftr-version">v3.0.0</span> · Cập nhật tri thức: <span id="ftr-updated">2026-12-14</span> · Tên miền: <span id="ftr-domain">phantichkhangsinhbvqh.netlify.app</span> · Dữ liệu BN lưu cục bộ trên máy người dùng
+      Phiên bản <span id="ftr-version">v3.1.0</span> · Cập nhật tri thức: <span id="ftr-updated">2026-12-14</span> · Tên miền: <span id="ftr-domain">phantichkhangsinhbvqh.netlify.app</span> · Dữ liệu BN lưu cục bộ trên máy người dùng
     </div>
   </footer>
 

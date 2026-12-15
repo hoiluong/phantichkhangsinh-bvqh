@@ -1,9 +1,9 @@
 {
-  "version": "3.0.0",
+  "version": "3.1.0",
   "kb_updated": "2026-12-14",
   "hospital": "Bệnh viện Phong - Da liễu Trung ương Quy Hòa",
   "department": "Phòng Quản lý chất lượng",
   "author": "DS. Lương Văn Hội",
   "domain": "https://phantichkhangsinhbvqh.netlify.app",
-  "changelog": "Bản v3.0.0: Tích hợp Phiếu Hội chẩn Dược lâm sàng SBAR chuẩn in/PDF khổ A4, đồng bộ trực tiếp từ Tab 3 & Tab 4, cấu hình BV Phong - Da liễu TW Quy Hòa & Phòng QLCL, chế độ Online-First cập nhật tức thì trên Netlify."
+  "changelog": "Bản v3.1.0: Tích hợp Bộ phiên giải Kháng sinh đồ chuẩn BVQH (2 Panel BD Phoenix NMIC/ID-504 & PMIC/ID-95 + đủ 9 bảng đĩa giấy thủ công 2025) cập nhật CLSI M100 Phiên bản 36 (2026), phân loại MDR/XDR tự động và đồng bộ trực tiếp sang Phiếu SBAR A4."
 }

@@ -436,3 +436,76 @@ th { background: var(--surface-alt); font-weight: 700; color: #334155; }
     break-inside: avoid;
   }
 }
+
+
+/* ================= V3.1 BVQH AST + CLSI M100 ED.36 (2026) STYLES ================= */
+.prep-sub-btn {
+  background: #fff;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: .86rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.prep-sub-btn.active {
+  background: #0d213f;
+  color: #fff;
+  border-color: #0d213f;
+}
+.ast-meta-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  font-size: .86rem;
+  color: #0c4a6e;
+  line-height: 1.45;
+}
+.ast-summary-bar {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ast-kpi-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ast-alert-line {
+  padding: 7px 10px;
+  border-radius: 7px;
+  font-size: .85rem;
+  font-weight: 600;
+  border-left: 4px solid #dc2626;
+  background: #fef2f2;
+  color: #991b1b;
+}
+.ast-alert-warn {
+  border-left-color: #d97706;
+  background: #fffbeb;
+  color: #92400e;
+}
+.ast-input {
+  width: 92px !important;
+  padding: 5px 8px !important;
+  font-weight: 700;
+  text-align: center;
+}
+.ast-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ast-S { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.ast-I { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.ast-SDD { background: #e0e7ff; color: #3730a3; border: 1px solid #a5b4fc; }
+.ast-R { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.ast-NR { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.ast-table td { vertical-align: middle; font-size: .86rem; }

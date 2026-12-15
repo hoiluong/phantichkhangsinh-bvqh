@@ -1,9 +1,9 @@
 /**
- * sw.js - Network-First Service Worker (v3.0.0)
+ * sw.js - Network-First Service Worker (v3.1.0)
  * Luôn ưu tiên tải bản mới nhất trực tuyến từ phantichkhangsinhbvqh.netlify.app;
  * chỉ dùng bản dự phòng khi mất Wi-Fi tạm thời trong khoa/phòng.
  */
-const CACHE_NAME = 'dls-bvqh-v3-runtime';
+const CACHE_NAME = 'dls-bvqh-v31-runtime';
 
 self.addEventListener('install', event => {
   self.skipWaiting();

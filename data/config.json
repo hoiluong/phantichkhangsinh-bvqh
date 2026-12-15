@@ -1,6 +1,6 @@
 {
-  "app_name": "Trợ Lý Dược Lâm Sàng — CDSS v3",
-  "app_version": "3.0.0",
+  "app_name": "Trợ Lý Dược Lâm Sàng — CDSS v3.1",
+  "app_version": "3.1.0",
   "kb_updated": "2026-12-14",
   "governing_body": "BỘ Y TẾ",
   "hospital_name": "BỆNH VIỆN PHONG - DA LIỄU TRUNG ƯƠNG QUY HÒA",
@@ -10,5 +10,5 @@
   "default_pharmacist": "DS. Lương Văn Hội",
   "form_code": "MS: 01/QLCL-DLS",
   "custom_domain": "https://phantichkhangsinhbvqh.netlify.app",
-  "verified_status": "Khung tri thức tham khảo v3.0 — đối chiếu Dược thư QG, QĐ BYT, ESC, ADA, Sanford Guide & SmPC trước khi quyết định lâm sàng."
+  "verified_status": "Khung tri thức v3.1 (tích hợp CLSI M100 Ed.36 - 2026 & 11 bảng KSĐ BV Phong - Da liễu TW Quy Hòa) — đối chiếu phác đồ BV/BYT/Sanford/SmPC trước khi quyết định lâm sàng."
 }

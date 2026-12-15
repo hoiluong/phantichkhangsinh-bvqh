@@ -1,9 +1,9 @@
-# Trợ Lý Dược Lâm Sàng — CDSS v3 (Online-First & Phiếu Hội chẩn SBAR A4)
+# Trợ Lý Dược Lâm Sàng — CDSS v3.1 (Online-First & Phiếu Hội chẩn SBAR A4)
 
 - **Đơn vị triển khai:** Bệnh viện Phong - Da liễu Trung ương Quy Hòa — Phòng Quản lý chất lượng
 - **Người thiết kế & phụ trách:** DS. Lương Văn Hội
 - **Tên miền trực tuyến (Netlify):** `https://phantichkhangsinhbvqh.netlify.app`
-- **Phiên bản:** `3.0.0` (Cập nhật: `2026-12-14`)
+- **Phiên bản:** `3.1.0` (Cập nhật: `2026-12-14`)
 
 ---
 
@@ -39,7 +39,7 @@
 2. Trên Netlify, chọn **Import an existing project → GitHub** → chọn repo đó (để trống Build command, Publish directory là `.` vì đã có sẵn `netlify.toml`).
 3. **Mỗi khi cần cập nhật thuốc / tương tác / kháng sinh đồ / tên khoa:**
    - Chỉnh sửa file trong thư mục `data/` (`drugs.json`, `interactions.json`, `antibiogram.json`, `config.json`).
-   - Tăng số phiên bản trong `version.json` (ví dụ `3.0.0` → `3.0.1`) và `data/config.json`.
+   - Tăng số phiên bản trong `version.json` (ví dụ `3.1.0` → `3.0.1`) và `data/config.json`.
    - Commit/Push (hoặc kéo thả lại thư mục lên tab **Deploys** của Netlify). Tất cả thiết bị mở `phantichkhangsinhbvqh.netlify.app` sẽ tự hiện thông báo **"Đã có bản cập nhật mới — Tải bản mới ngay"**.
 
 ---
@@ -51,3 +51,10 @@
 4. Bấm **🖨 In / Xuất PDF khổ A4**:
    - Chọn khổ giấy **A4**, hướng **Dọc (Portrait)**, tỷ lệ **100%**, tắt *Headers and footers* của trình duyệt.
    - Chọn máy in trực tiếp hoặc chọn **Lưu dưới dạng PDF (Save as PDF)** để lưu hồ sơ điện tử.
+
+---
+
+## 4. Điểm mới bản v3.1 — Tích hợp CLSI M100 Ed.36 (2026) & 11 Bảng Kháng sinh đồ BVQH
+- **2 Panel máy tự động BD Phoenix (v2.90.0.0 / V7.51A):** Gram âm `NMIC/ID-504` (18 kháng sinh) và Gram dương `PMIC/ID-95` (21 kháng sinh + `iMLSb`).
+- **Đủ 9 bảng đặt đĩa giấy thủ công (2025) tại BVQH:** Họ Vi khuẩn đường ruột (*Enterobacterales*), *Pseudomonas aeruginosa*, *Acinetobacter* spp, *Staphylococcus* spp (Cefoxitin MRSA + D-test), *Enterococcus* spp, *Streptococcus pneumoniae* (Ceftriaxone E-test Màng não / Ngoài màng não), *Streptococcus* tan máu Beta, *Streptococcus* Viridans, và *Salmonella / Shigella* spp.
+- **Tự động áp dụng CLSI M100 Phiên bản 36 (2026):** Hạ điểm gãy TZP/CIP/LVX trên *P. aeruginosa*, cảnh báo bỏ Gentamicin, hạn chế Amikacin chỉ báo cáo mẫu nước tiểu, bỏ phân loại S của Colistin (chỉ I ≤2 / R ≥4), phân loại tự động Non-MDR / MDR / XDR (Magiorakos) và xuất thẳng sang Phiếu SBAR A4.

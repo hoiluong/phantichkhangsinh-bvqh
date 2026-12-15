@@ -166,7 +166,8 @@ const Store = (function () {
       pcne: 'data/pcne_v91.json',
       drugs: 'data/drugs.json',
       interactions: 'data/interactions.json',
-      antibiogram: 'data/antibiogram.json'
+      antibiogram: 'data/antibiogram.json',
+      ast: 'data/ast_bvqh_clsi2026.json'
     };
     const kb = { _sourceMode: 'online' };
     let onlineSuccess = 0;

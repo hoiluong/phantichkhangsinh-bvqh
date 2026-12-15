@@ -14,7 +14,14 @@ const AppUI = (function () {
     protoBranch: 'abx',
     rxDomainFilter: 'all',
     rxSearch: '',
-    currentVersion: '3.0.0'
+    currentVersion: '3.1.0',
+    prepSubTab: 'ast',
+    astMethod: 'manual',
+    astOrganism: 'paeruginosa',
+    astSpecimen: 'wound',
+    astDtest: false,
+    astEsbl: false,
+    astValues: {}
   };
 
   const $ = id => document.getElementById(id);
@@ -54,6 +61,7 @@ const AppUI = (function () {
     bindRxCatalog();
     bindPcneForm();
     bindAntibiogramForm();
+    bindAstModule();
     bindSbarForm();
     bindGlobalActions();
 
@@ -774,6 +782,396 @@ const AppUI = (function () {
     window.print();
   }
 
+
+  // ==================== V3.1 BVQH AST + CLSI M100 ED.36 (2026) ENGINE ====================
+  function bindAstModule() {
+    document.querySelectorAll('.prep-sub-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.prepSubTab = btn.dataset.sub;
+        document.querySelectorAll('.prep-sub-btn').forEach(b => b.classList.toggle('active', b === btn));
+        $('sub-ast').classList.toggle('hidden', state.prepSubTab !== 'ast');
+        $('sub-clsi2026').classList.toggle('hidden', state.prepSubTab !== 'clsi2026');
+        $('sub-iv').classList.toggle('hidden', state.prepSubTab !== 'iv');
+      });
+    });
+
+    const mSel = $('ast-method');
+    const oSel = $('ast-organism');
+    const sSel = $('ast-specimen');
+    if (mSel) {
+      mSel.addEventListener('change', () => {
+        state.astMethod = mSel.value;
+        state.astValues = {};
+        populateAstOrganisms();
+        renderAstPanel();
+      });
+    }
+    if (oSel) {
+      oSel.addEventListener('change', () => {
+        state.astOrganism = oSel.value;
+        state.astValues = {};
+        renderAstPanel();
+      });
+    }
+    if (sSel) {
+      sSel.addEventListener('change', () => {
+        state.astSpecimen = sSel.value;
+        renderAstPanel();
+      });
+    }
+    if ($('ast-dtest')) {
+      $('ast-dtest').addEventListener('change', () => {
+        state.astDtest = $('ast-dtest').checked;
+        renderAstPanel();
+      });
+    }
+    if ($('ast-esbl')) {
+      $('ast-esbl').addEventListener('change', () => {
+        state.astEsbl = $('ast-esbl').checked;
+        renderAstPanel();
+      });
+    }
+    if ($('btn-ast-clear')) {
+      $('btn-ast-clear').addEventListener('click', () => {
+        state.astValues = {};
+        renderAstPanel();
+        toast('Đã xóa các giá trị Kháng sinh đồ đang nhập.');
+      });
+    }
+    if ($('btn-ast-demo')) {
+      $('btn-ast-demo').addEventListener('click', () => {
+        state.astMethod = 'nmic_504';
+        $('ast-method').value = 'nmic_504';
+        populateAstOrganisms();
+        state.astOrganism = 'paeruginosa';
+        $('ast-organism').value = 'paeruginosa';
+        state.astSpecimen = 'resp';
+        $('ast-specimen').value = 'resp';
+        state.astValues = {
+          'TZP': '64', 'CAZ': '32', 'FEP': '8', 'IPM': '8', 'MEM': '8',
+          'AN': '8', 'GM': '2', 'CIP': '1', 'CL': '1'
+        };
+        renderAstPanel();
+        toast('Đã nạp ca mẫu P. aeruginosa (BD Phoenix NMIC/ID-504 · Đờm) theo CLSI M100 Ed.36 (2026).');
+      });
+    }
+    if ($('btn-ast-to-rx')) {
+      $('btn-ast-to-rx').addEventListener('click', pushSensitiveAstToRx);
+    }
+    if ($('btn-ast-to-sbar')) {
+      $('btn-ast-to-sbar').addEventListener('click', pushAstToSbar);
+    }
+
+    populateAstOrganisms();
+  }
+
+  function populateAstOrganisms() {
+    const ast = KB.ast || {};
+    const oSel = $('ast-organism');
+    if (!oSel) return;
+    let opts = [];
+    if (state.astMethod === 'manual') {
+      const mp = ast.manual_panels || {};
+      opts = Object.values(mp).map(p => ({ id: p.id, name: p.name }));
+    } else {
+      const panel = (ast.phoenix_panels || {})[state.astMethod];
+      opts = (panel && panel.organisms) ? panel.organisms : [];
+    }
+    oSel.innerHTML = opts.map(o => `<option value="${esc(o.id)}">${esc(o.name)}</option>`).join('');
+    if (!opts.some(o => o.id === state.astOrganism) && opts.length) {
+      state.astOrganism = opts[0].id;
+    }
+    oSel.value = state.astOrganism;
+  }
+
+  function parseNumericAst(raw) {
+    if (raw == null) return null;
+    const s = String(raw).trim().replace(',', '.');
+    if (!s) return null;
+    const cleaned = s.replace(/^[<>=\s≤≥]+/, '');
+    const v = parseFloat(cleaned);
+    return isNaN(v) ? null : v;
+  }
+
+  function evaluateAstRow(drug, rawVal) {
+    const val = parseNumericAst(rawVal);
+    const isUrine = state.astSpecimen === 'urine';
+    const isCsf = state.astSpecimen === 'csf';
+
+    // Manual panel rule vs BD Phoenix panel rule
+    if (state.astMethod === 'manual') {
+      if (drug.dTestAffected && state.astDtest) {
+        return { cat: 'R', badge: 'ast-R', label: 'R (D-test +)', note: 'Đề kháng cảm ứng MLSb (D-test dương tính) → Báo cáo KHÁNG Clindamycin!' };
+      }
+      if (drug.urineOnly && !isUrine) {
+        return { cat: 'NR', badge: 'ast-NR', label: 'Không báo cáo', note: 'CLSI 2026 / Quy trình BVQH: Chỉ báo cáo cho mẫu bệnh phẩm Nước tiểu.' };
+      }
+      if (val === null) return { cat: '', badge: '', label: '—', note: drug.note || '' };
+
+      if (drug.isMic) {
+        const sMax = (isCsf && drug.csfSMax != null) ? drug.csfSMax : drug.sMax;
+        const iMax = (isCsf && drug.csfIMax != null) ? drug.csfIMax : drug.iMax;
+        if (val <= sMax) return { cat: 'S', badge: 'ast-S', label: 'S (Nhạy)', note: isCsf ? 'Áp dụng ngưỡng Trong màng não.' : (drug.note || '') };
+        if (iMax != null && val <= iMax) return { cat: 'I', badge: 'ast-I', label: 'I (Trung gian)', note: isCsf ? 'Áp dụng ngưỡng Trong màng não.' : (drug.note || '') };
+        return { cat: 'R', badge: 'ast-R', label: 'R (Kháng)', note: isCsf ? 'Áp dụng ngưỡng Trong màng não.' : (drug.note || '') };
+      }
+
+      if (drug.sOnly) {
+        if (val >= drug.sMin) return { cat: 'S', badge: 'ast-S', label: 'S (Nhạy)', note: drug.note || '' };
+        return { cat: 'R', badge: 'ast-R', label: 'Không nhạy (<S)', note: 'Dưới ngưỡng Nhạy — cần kiểm tra lại định danh và gửi xét nghiệm MIC khẳng định!' };
+      }
+
+      if (val >= drug.sMin) return { cat: 'S', badge: 'ast-S', label: 'S (Nhạy)', note: drug.note || '' };
+      if (val <= drug.rMax) return { cat: 'R', badge: 'ast-R', label: 'R (Kháng)', note: drug.mrsaMarker ? 'Xác định MRSA/MRCoNS — kháng toàn bộ Beta-lactam (trừ Ceftaroline)!' : (drug.note || '') };
+      const iLbl = drug.iLabel === 'SDD' ? 'SDD' : 'I';
+      return { cat: iLbl, badge: iLbl === 'SDD' ? 'ast-SDD' : 'ast-I', label: iLbl === 'SDD' ? 'SDD (Liều cao)' : 'I (Trung gian)', note: drug.note || '' };
+    }
+
+    // BD Phoenix MIC rules
+    const bp = (drug.bp || {})[state.astOrganism] || {};
+    if (bp.noReport) return { cat: 'NR', badge: 'ast-NR', label: 'Ẩn báo cáo', note: bp.note || '' };
+    if (bp.removed2026) return { cat: 'NR', badge: 'ast-NR', label: 'Bỏ điểm gãy (2026)', note: bp.note || '' };
+    if (bp.intrinsicR) return { cat: 'R', badge: 'ast-R', label: 'R (Tự nhiên)', note: bp.note || 'Kháng tự nhiên.' };
+    if (bp.noBp) return { cat: 'NR', badge: 'ast-NR', label: 'Chưa có điểm gãy', note: bp.note || '' };
+    if (bp.dTestAffected && state.astDtest) {
+      return { cat: 'R', badge: 'ast-R', label: 'R (iMLSb +)', note: 'Phát hiện iMLSb (+) → Khóa Clindamycin sang KHÁNG (R)!' };
+    }
+    if (bp.urineOnly && !isUrine) {
+      return { cat: 'NR', badge: 'ast-NR', label: 'Chỉ báo nước tiểu', note: bp.note || 'CLSI 2026: Chỉ báo cáo khi bệnh phẩm là Nước tiểu.' };
+    }
+    if (val === null) return { cat: '', badge: '', label: '—', note: bp.note || '' };
+
+    if (bp.noS) {
+      if (val <= bp.iMax) return { cat: 'I', badge: 'ast-I', label: 'I (Không có S)', note: bp.note || '' };
+      return { cat: 'R', badge: 'ast-R', label: 'R (Kháng)', note: bp.note || '' };
+    }
+    const effSMax = (isUrine && bp.urineSMax != null) ? bp.urineSMax : bp.sMax;
+    if (effSMax != null && val <= effSMax) return { cat: 'S', badge: 'ast-S', label: 'S (Nhạy)', note: bp.note || '' };
+    if (bp.sddMax != null && val <= bp.sddMax) return { cat: 'SDD', badge: 'ast-SDD', label: 'SDD (Liều cao)', note: bp.note || '' };
+    if (bp.iMax != null && val <= bp.iMax) return { cat: 'I', badge: 'ast-I', label: 'I (Trung gian)', note: bp.note || '' };
+    return { cat: 'R', badge: 'ast-R', label: 'R (Kháng)', note: bp.mrsaMarker ? 'Xác định MRSA/MRCoNS — kháng toàn bộ Beta-lactam (trừ Ceftaroline)!' : (bp.note || '') };
+  }
+
+  function formatBpRange(drug) {
+    const isCsf = state.astSpecimen === 'csf';
+    if (state.astMethod === 'manual') {
+      if (drug.isMic) {
+        const s = isCsf && drug.csfSMax != null ? drug.csfSMax : drug.sMax;
+        const r = isCsf && drug.csfRMin != null ? drug.csfRMin : drug.rMin;
+        return `MIC: S ≤${s} | R ≥${r}`;
+      }
+      if (drug.sOnly) return `Đĩa: S ≥${drug.sMin} mm`;
+      return `S ≥${drug.sMin} | R ≤${drug.rMax} mm`;
+    }
+    const bp = (drug.bp || {})[state.astOrganism] || {};
+    if (bp.removed2026) return 'CLSI 2026: Đã bỏ';
+    if (bp.intrinsicR) return 'Kháng tự nhiên';
+    if (bp.noReport || bp.noBp) return 'Không áp dụng';
+    if (bp.noS) return `I ≤${bp.iMax} | R ≥${bp.rMin} µg/mL`;
+    const parts = [];
+    if (bp.sMax != null) parts.push(`S ≤${bp.sMax}`);
+    if (bp.sddMax != null) parts.push(`SDD ≤${bp.sddMax}`);
+    else if (bp.iMax != null) parts.push(`I ≤${bp.iMax}`);
+    if (bp.rMin != null) parts.push(`R ≥${bp.rMin}`);
+    return parts.join(' | ') + ' µg/mL';
+  }
+
+  function computeAstSnapshot() {
+    const ast = KB.ast || {};
+    let panelName = '', mediaNote = '', drugs = [];
+    if (state.astMethod === 'manual') {
+      const p = (ast.manual_panels || {})[state.astOrganism];
+      if (p) { panelName = p.name; mediaNote = `<strong>Môi trường &amp; Ủ:</strong> ${p.media}<br><strong>Quy tắc BVQH &amp; CLSI:</strong> ${p.special_tests}`; drugs = p.drugs || []; }
+    } else {
+      const p = (ast.phoenix_panels || {})[state.astMethod];
+      if (p) {
+        const orgObj = (p.organisms || []).find(o => o.id === state.astOrganism);
+        panelName = `${p.name} — ${orgObj ? orgObj.name : ''}`;
+        mediaNote = `<strong>Hệ thống:</strong> ${ast.meta ? ast.meta.auto_system : 'BD Phoenix'} · Nhập giá trị MIC (µg/mL) đọc từ báo cáo máy để đối chiếu điểm gãy CLSI M100 Ed.36 (2026).`;
+        drugs = p.drugs || [];
+      }
+    }
+
+    const rows = drugs.map(d => {
+      const raw = state.astValues[d.code] ?? '';
+      const ev = evaluateAstRow(d, raw);
+      return { drug: d, raw, ev };
+    });
+
+    const evaluated = rows.filter(r => ['S', 'I', 'SDD', 'R'].includes(r.ev.cat) && (r.raw !== '' || r.ev.label.includes('D-test') || r.ev.label.includes('iMLSb')));
+    const sList = evaluated.filter(r => r.ev.cat === 'S');
+    const iList = evaluated.filter(r => r.ev.cat === 'I' || r.ev.cat === 'SDD');
+    const rList = evaluated.filter(r => r.ev.cat === 'R');
+
+    const alerts = [];
+    // Special stewardship alerts
+    if (state.astOrganism === 'paeruginosa') {
+      // Magiorakos MDR / XDR classifier for P. aeruginosa
+      const testedCats = new Set();
+      const nonSuscCats = new Set();
+      evaluated.forEach(r => {
+        const cat = r.drug.magCat;
+        if (!cat) return;
+        testedCats.add(cat);
+        if (r.ev.cat === 'I' || r.ev.cat === 'R' || r.ev.cat === 'SDD') nonSuscCats.add(cat);
+      });
+      let mdrClass = 'Chưa đủ nhóm KS đánh giá MDR/XDR';
+      if (testedCats.size >= 3) {
+        if (testedCats.size >= 5 && (testedCats.size - nonSuscCats.size) <= 2) {
+          mdrClass = `XDR (Kháng mở rộng — không nhạy ${nonSuscCats.size}/${testedCats.size} nhóm)`;
+          alerts.push({ level: 'danger', text: `⚠️ Phân loại Magiorakos (CLSI 2026): Chủng P. aeruginosa đạt tiêu chuẩn ${mdrClass}. Cần hội chẩn Dược lâm sàng & cân nhắc Ceftazidime-Avibactam / phối hợp tối ưu PK/PD.` });
+        } else if (nonSuscCats.size >= 3) {
+          mdrClass = `MDR (Đa kháng — không nhạy ${nonSuscCats.size}/${testedCats.size} nhóm)`;
+          alerts.push({ level: 'warn', text: `⚠️ Phân loại Magiorakos (CLSI 2026): Chủng đạt tiêu chuẩn ${mdrClass}.` });
+        } else {
+          mdrClass = `Non-MDR (không nhạy ${nonSuscCats.size}/${testedCats.size} nhóm)`;
+        }
+      }
+      if (state.astSpecimen !== 'urine' && (state.astValues['AN'] || state.astValues['Ak 30'])) {
+        alerts.push({ level: 'warn', text: '📌 CLSI M100 Ed.36 (2026): Đã nhập Amikacin trên bệnh phẩm KHÔNG PHẢI NƯỚC TIỂU → Không báo cáo / không khuyến cáo dùng Amikacin cho ổ nhiễm này.' });
+      }
+      if (state.astValues['GM']) {
+        alerts.push({ level: 'warn', text: '📌 CLSI M100 Ed.36 (2026): Đã XÓA hoàn toàn điểm gãy Gentamicin đối với P. aeruginosa.' });
+      }
+      if (state.astValues['CL']) {
+        alerts.push({ level: 'danger', text: '📌 Colistin (CLSI 2026): Không còn phân loại Nhạy (S) — MIC ≤2 là Trung gian (I). Kết quả Colistin trên máy tự động KHÔNG đáng tin cậy; cần xác nhận bằng vi pha loãng canh thang chuẩn.' });
+      }
+      return { panelName, mediaNote, rows, sList, iList, rList, alerts, mdrClass };
+    }
+
+    const mrsaHit = evaluated.find(r => (r.drug.mrsaMarker || ((r.drug.bp || {})[state.astOrganism] || {}).mrsaMarker) && r.ev.cat === 'R');
+    if (mrsaHit) {
+      alerts.push({ level: 'danger', text: '⚠️ Phát hiện MRSA / MRCoNS (Cefoxitin/Oxacillin kháng): Kháng toàn bộ nhóm Beta-lactam (Penicillin, Cephalosporin thế hệ 1–4, Carbapenem). Ưu tiên Vancomycin / Teicoplanin / Linezolid / Daptomycin (không dùng Daptomycin cho viêm phổi).' });
+    }
+    if (state.astDtest) {
+      alerts.push({ level: 'danger', text: '⚠️ D-test / iMLSb DƯƠNG TÍNH: Khóa Clindamycin sang KHÁNG (R) do nguy cơ thất bại điều trị bởi đề kháng cảm ứng.' });
+    }
+    if (state.astEsbl) {
+      alerts.push({ level: 'warn', text: '📌 ESBL DƯƠNG TÍNH: Ghi nhận phục vụ Kiểm soát nhiễm khuẩn & dịch tễ; cân nhắc Carbapenem (Meropenem/Ertapenem) cho nhiễm khuẩn nặng.' });
+    }
+    return { panelName, mediaNote, rows, sList, iList, rList, alerts, mdrClass: '' };
+  }
+
+  function renderAstPanel() {
+    const host = $('ast-table-body');
+    if (!host || !KB.ast) return;
+    const snap = computeAstSnapshot();
+
+    if ($('ast-panel-meta')) $('ast-panel-meta').innerHTML = snap.mediaNote;
+    if ($('ast-summary-bar')) {
+      $('ast-summary-bar').innerHTML = `
+        <div class="ast-kpi-strip">
+          <div class="kpi-pill">Nhạy (S): <strong style="color:#166534;">${snap.sList.length}</strong></div>
+          <div class="kpi-pill">Trung gian / SDD: <strong style="color:#92400e;">${snap.iList.length}</strong></div>
+          <div class="kpi-pill">Kháng (R): <strong style="color:#991b1b;">${snap.rList.length}</strong></div>
+          ${snap.mdrClass ? `<div class="kpi-pill">Phân loại: <strong>${esc(snap.mdrClass)}</strong></div>` : ''}
+        </div>
+        ${snap.alerts.map(a => `<div class="ast-alert-line ${a.level === 'warn' ? 'ast-alert-warn' : ''}">${esc(a.text)}</div>`).join('')}
+      `;
+    }
+
+    host.innerHTML = snap.rows.map(({ drug, raw, ev }) => {
+      const unitHint = (state.astMethod === 'manual' && !drug.isMic) ? 'mm' : 'µg/mL';
+      const rangeInfo = drug.range ? ` <span class="muted">(${esc(drug.range)})</span>` : '';
+      return `
+        <tr>
+          <td><strong>${esc(drug.code)}</strong></td>
+          <td><strong>${esc(drug.name)}</strong>${rangeInfo}</td>
+          <td>${esc(formatBpRange(drug))}</td>
+          <td>
+            <input type="text" class="ast-input" data-code="${esc(drug.code)}" value="${esc(raw)}" placeholder="${unitHint}"
+              oninput="AppUI.setAstValue('${esc(drug.code)}', this.value)" />
+          </td>
+          <td>${ev.badge ? `<span class="ast-badge ${ev.badge}">${esc(ev.label)}</span>` : '<span class="muted">—</span>'}</td>
+          <td class="muted">${esc(ev.note)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  function setAstValue(code, val) {
+    state.astValues[code] = val;
+    // Update only summary and row badge without losing input focus
+    const snap = computeAstSnapshot();
+    if ($('ast-summary-bar')) {
+      $('ast-summary-bar').innerHTML = `
+        <div class="ast-kpi-strip">
+          <div class="kpi-pill">Nhạy (S): <strong style="color:#166534;">${snap.sList.length}</strong></div>
+          <div class="kpi-pill">Trung gian / SDD: <strong style="color:#92400e;">${snap.iList.length}</strong></div>
+          <div class="kpi-pill">Kháng (R): <strong style="color:#991b1b;">${snap.rList.length}</strong></div>
+          ${snap.mdrClass ? `<div class="kpi-pill">Phân loại: <strong>${esc(snap.mdrClass)}</strong></div>` : ''}
+        </div>
+        ${snap.alerts.map(a => `<div class="ast-alert-line ${a.level === 'warn' ? 'ast-alert-warn' : ''}">${esc(a.text)}</div>`).join('')}
+      `;
+    }
+    const rowObj = snap.rows.find(r => r.drug.code === code);
+    const inp = document.querySelector(`.ast-input[data-code="${CSS.escape(code)}"]`);
+    if (rowObj && inp) {
+      const tr = inp.closest('tr');
+      if (tr && tr.children[4] && tr.children[5]) {
+        tr.children[4].innerHTML = rowObj.ev.badge ? `<span class="ast-badge ${rowObj.ev.badge}">${esc(rowObj.ev.label)}</span>` : '<span class="muted">—</span>';
+        tr.children[5].textContent = rowObj.ev.note || '';
+      }
+    }
+  }
+
+  function pushSensitiveAstToRx() {
+    const snap = computeAstSnapshot();
+    const drugsMap = (KB.drugs && KB.drugs.drugs) || {};
+    let added = 0;
+    snap.sList.forEach(r => {
+      const k = r.drug.rxKey;
+      if (k && drugsMap[k] && !state.rx.includes(k)) {
+        state.rx.push(k);
+        added++;
+      }
+    });
+    if (!added) {
+      toast('Chưa có kháng sinh Nhạy (S) mới nào khớp danh mục Tab 3 để nạp.');
+      return;
+    }
+    Store.saveRx(state.rx);
+    renderAll();
+    switchTab('tab-audit');
+    toast(`Đã nạp ${added} kháng sinh Nhạy (S) từ KSĐ sang Tab 3 để chỉnh liều & kiểm tra tương tác.`);
+  }
+
+  function pushAstToSbar() {
+    const snap = computeAstSnapshot();
+    const specLabels = { wound: 'Vết thương/Mủ/Da mô mềm', resp: 'Đờm/Hô hấp', blood: 'Máu', urine: 'Nước tiểu', csf: 'Dịch não tủy' };
+    const fmt = list => list.map(r => `${r.drug.name} (${r.raw || r.ev.label})`).join(', ') || 'Không có';
+    const astBlock = `Kết quả KSĐ [${snap.panelName} | Bệnh phẩm: ${specLabels[state.astSpecimen] || state.astSpecimen}]:\n• Nhạy (S): ${fmt(snap.sList)}\n• Trung gian / SDD: ${fmt(snap.iList)}\n• Kháng (R): ${fmt(snap.rList)}${snap.mdrClass ? `\n• Phân loại kháng thuốc (CLSI M100 Ed.36): ${snap.mdrClass}` : ''}`;
+    const alertBlock = snap.alerts.length ? '\nLưu ý vi sinh / CLSI 2026:\n' + snap.alerts.map(a => a.text).join('\n') : '';
+
+    state.sbar = Object.assign({}, state.sbar, {
+      consultDate: nowViDateTime(),
+      situation: `Hội chẩn lựa chọn / xuống thang kháng sinh dựa trên kết quả Kháng sinh đồ (${snap.panelName}).`,
+      background: (state.sbar.background ? state.sbar.background + '\n' : '') + astBlock,
+      assessment: (state.sbar.assessment ? state.sbar.assessment + '\n' : '') + (alertBlock.trim() || 'Đã đối chiếu điểm gãy CLSI M100 Phiên bản 36 (2026) và danh mục KSĐ tại BV Phong - Da liễu TW Quy Hòa.'),
+      recommendation: snap.sList.length
+        ? `Ưu tiên lựa chọn kháng sinh phổ hẹp phù hợp ổ nhiễm trong nhóm còn Nhạy (S): ${snap.sList.map(r => r.drug.name).join(', ')}; hiệu chỉnh liều theo CrCl/CRRT/ARC tại Tab 3.`
+        : 'Chủng đa kháng/không còn KS nhạy thường quy — cần hội chẩn đa chuyên khoa & cân nhắc phác đồ phối hợp/kháng sinh dự trữ.'
+    });
+    Store.saveSbar(state.sbar);
+    syncSbarFormFromState();
+    switchTab('tab-sbar');
+    toast('Đã chuyển kết quả Kháng sinh đồ sang Phiếu Hội chẩn SBAR A4!');
+  }
+
+  function renderClsi2026Table() {
+    const body = $('clsi2026-ref-body');
+    const list = (KB.ast && KB.ast.clsi_2026_paeruginosa_changes) || [];
+    if (!body) return;
+    body.innerHTML = list.map(item => `
+      <tr>
+        <td><strong>${esc(item.agent)}</strong></td>
+        <td>${esc(item.prior)}</td>
+        <td><strong style="color:#0369a1;">${esc(item.clsi2026)}</strong></td>
+        <td>${esc(item.impact)}</td>
+      </tr>
+    `).join('');
+  }
+
   // ==================== DEMO CASES & GLOBAL ACTIONS ====================
   function loadDemoCase(caseNum) {
     if (caseNum === 1) {
@@ -859,6 +1257,8 @@ const AppUI = (function () {
     renderAudit(metrics);
     renderLogs();
     renderPrepList(metrics);
+    renderAstPanel();
+    renderClsi2026Table();
     renderSbarPreview(metrics);
     updateBadges(metrics);
   }
@@ -1202,7 +1602,7 @@ const AppUI = (function () {
   return {
     init, toggleDrug, addDrugToRx, addManyToRx,
     sendAlertToPcne, sendAlertToSbar, openLogInSbar,
-    updateLogField, removeLog, printSbarA4
+    updateLogField, removeLog, printSbarA4, setAstValue
   };
 })();
 
